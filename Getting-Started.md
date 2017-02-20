@@ -15,3 +15,9 @@ and replace `[MELEE.ISO]` with the path to your iso file. Whenever you want to r
 `wiimake-isotool [MELEE.ISO] --load vanilla_melee.data`
 
 If you ever encounter run time errors with your code, the first thing to try is to restore the .iso to its vanilla state and re-run `wiimake`.
+
+## Next Section
+
+Now that you have `wiimake` installed and your backup iso, it's time to start with a simple example.
+
+[Next Section: Simple Test Program](https://github.com/sherman5/MeleeModdingLibrary/wiki/Simple Test Program)
