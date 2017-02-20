@@ -10,4 +10,8 @@ First, you should acquire a Super Smash Bros. Melee (v1.02) iso. The PAL version
 
 `wiimake-isotool [MELEE.ISO] --save vanilla_melee.data`
 
-and replace `[MELEE.ISO]` with the path to your iso file.
+and replace `[MELEE.ISO]` with the path to your iso file. Whenever you want to restore your iso to its vanilla state, simply run:
+
+`wiimake-isotool [MELEE.ISO] --load vanilla_melee.data`
+
+If you ever encounter run time errors with your code, the first thing to try is to restore the .iso to its vanilla state and re-run `wiimake`.
