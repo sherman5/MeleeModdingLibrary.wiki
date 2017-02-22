@@ -14,6 +14,10 @@ and replace `[MELEE.ISO]` with the path to your iso file. Whenever you want to r
 
 `wiimake-isotool [MELEE.ISO] --load vanilla_melee.data`
 
+For reference, the checksum value of SSBM v1.02 is d5b82501ab04cee0. You can check this value with:
+
+`wiimake-isotool [MELEE.ISO] --checksum`
+
 If you ever encounter run time errors with your code, the first thing to try is to restore the .iso to its vanilla state and re-run `wiimake`.
 
 ## Next Section
