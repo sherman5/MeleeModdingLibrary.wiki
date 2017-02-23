@@ -1,1 +1,1 @@
-## Calculating Smallest Value of Heap
+## Calculating Smallest Size of Heap
