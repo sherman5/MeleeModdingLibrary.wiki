@@ -25,10 +25,12 @@ void _main()
 ```
 This would create a 10,000 byte heap for the rest of the program to use. Any call to `malloc, calloc, realloc` will allocate a pointer somewhere in the memory region that `heap[10000]` occupies. If `initHeap` is called again, the new heap will be used and the previous one will be essentially forgotten about.
 
-When the heap is initialized this way
-
+When the heap is initialized this way, the heap is contained in one of the memory regions supplied in the config file for `wiimake`. This means that an excessively large heap will limit how much code you can inject. On the other hand, a heap that is too small will result in many failed calls to `malloc, calloc, realloc`. (Note: in order to write stable code you should always handle the possibility of memory allocation failing).
+One possible way to avoid this is to shrink Melee's heap and use that space, for more information see [Shrinking Melee's Heap](https://github.com/sherman5/MeleeModdingLibrary/wiki/Reducing-Code-Size#Shrinking Melee's Heap)
 
 Choosing the correct size for the heap is extremely important. 
+
+
 
 ## Shrinking Melee's Heap
 
