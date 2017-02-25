@@ -3,4 +3,5 @@
     * [Getting Started](https://github.com/sherman5/MeleeModdingLibrary/wiki/Getting Started)
     * [Simple Test Program](https://github.com/sherman5/MeleeModdingLibrary/wiki/Simple Test Program)
 * [Reducing Code Size](https://github.com/sherman5/MeleeModdingLibrary/wiki/Reducing Code Size)
+* [Calling print()](https://github.com/sherman5/MeleeModdingLibrary/wiki/Calling print())
 * [FAQ](https://github.com/sherman5/MeleeModdingLibrary/wiki/FAQ)
