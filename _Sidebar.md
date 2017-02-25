@@ -2,5 +2,5 @@
 * [Tutorial](https://github.com/sherman5/MeleeModdingLibrary/wiki/Tutorial)
     * [Getting Started](https://github.com/sherman5/MeleeModdingLibrary/wiki/Getting Started)
     * [Simple Test Program](https://github.com/sherman5/MeleeModdingLibrary/wiki/Simple Test Program)
-* [Dealing with Memory Constraints](https://github.com/sherman5/MeleeModdingLibrary/wiki/Dealing with Memory Constraints)
+* [Reducing Code Size](https://github.com/sherman5/MeleeModdingLibrary/wiki/Reducing Code Size)
 * [FAQ](https://github.com/sherman5/MeleeModdingLibrary/wiki/FAQ)
