@@ -29,7 +29,7 @@ When the heap is initialized this way, the heap is contained in one of the memor
 
 First, you must account for the memory that is allocated internally in the MeleeModdingLibray.
 
-`print()` - The stream that print writes to is allocated on the heap. Memory is not allocated until `print()` is called (note: calling `error()` does not cause memory to be allocated). Each line of display takes up 96 bytes. The maximum number of lines is capped at 27 or until the stream takes up 1/5 of the heap size. This means, in order to have all 27 lines available to display you need a heap of size: `96 * 27 * 5 = 13000`. Usually most applications need only a few lines at a time. `96 * num_lines * 5 = size_of_heap`
+`print()` - The stream that print writes to is allocated on the heap. Memory is not allocated until `print()` is called (note: calling `error()` does not cause memory to be allocated). Each line of display takes up 96 bytes. The maximum number of lines is capped at 27 or until the stream takes up 1/5 of the heap size. Thus, `96 * num_lines * 5 = size_of_heap`. This means, in order to have all 27 lines available to display you need a heap of size: `96 * 27 * 5 = 13000`.
 
 
 One possible way to avoid this is to shrink Melee's heap and use that space, for more information see the next section titled "Shrinking Melee's Heap".
