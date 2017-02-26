@@ -3,7 +3,7 @@
 In order to use `malloc, calloc, realloc` it is necessary to call `initHeap` located in `system.h`. This is typically done a single time at the beginning of your program. A typical example would be:
 
 ```
-static char heap[10000];
+static char heap[5000];
 static bool init_run = false;
 
 void init()
@@ -23,7 +23,7 @@ void _main()
     ...
 }
 ```
-This would create a 10,000 byte heap for the rest of the program to use. Any call to `malloc, calloc, realloc` will allocate a pointer somewhere in the memory region that `heap[10000]` occupies. If `initHeap` is called again, the new heap will be used and the previous one will be essentially forgotten about.
+This would create a 5,000 byte heap for the rest of the program to use. Any call to `malloc, calloc, realloc` will allocate a pointer somewhere in the memory region that `heap[5000]` occupies. If `initHeap` is called again, the new heap will be used and the previous one will be essentially forgotten about.
 
 When the heap is initialized this way, the heap is contained in one of the memory regions supplied in the config file for `wiimake`. This means that an excessively large heap will limit how much code you can inject. On the other hand, a heap that is too small will result in many failed calls to `malloc, calloc, realloc`. (Note: in order to write stable code you should always handle the possibility of memory allocation failing). Thus, it is extremely important to choose the 'right' size of your heap. Here are some steps you can take to determine how large the heap should be.
 
