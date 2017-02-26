@@ -1,3 +1,5 @@
+The main limiting factor for writing SSBM mods is the amount of memory available to inject your code into. If you ever have seen the `error: can't find allocation of code with given memory regions` you know how much it sucks to run out of memory.
+
 ## Determining Minimum Size of the Heap
 
 In order to use `malloc, calloc, realloc` it is necessary to call `initHeap` located in `system.h`. This is typically done a single time at the beginning of your program. A typical example would be:
