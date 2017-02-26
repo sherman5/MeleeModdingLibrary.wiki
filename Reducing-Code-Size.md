@@ -35,6 +35,8 @@ First, you must account for the memory that is allocated internally in the Melee
 
 If your code never calls `print` then `1728 bytes` is the recommended size of your heap. If print is called you will need a bigger heap (unless you use less than 5 lines), but remember 4/5 of the heap is unused by `print` and that should be enough for the AI in most cases.
 
+After accounting for the memory allocation in the library, you should do similar calculations for allocation that you do. Remember, if making the heap larger doesn't prevent your code from injecting then it can only help to make your code more stable. 
+
 One possible way to avoid this whole problem is to shrink Melee's heap and use that space, for more information see the next section titled "Shrinking Melee's Heap".
 
 ## Shrinking Melee's Heap
