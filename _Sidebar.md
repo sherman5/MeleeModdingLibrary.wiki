@@ -11,4 +11,5 @@
 * [Error Handling](https://github.com/sherman5/MeleeModdingLibrary/wiki/Error Handling)
 * [Unit Testing](https://github.com/sherman5/MeleeModdingLibrary/wiki/Unit Testing)
 * [Debugging](https://github.com/sherman5/MeleeModdingLibrary/wiki/Debugging)
+* [Custom Inputs](https://github.com/sherman5/MeleeModdingLibrary/wiki/Custom Inputs)
 * [FAQ](https://github.com/sherman5/MeleeModdingLibrary/wiki/FAQ)
