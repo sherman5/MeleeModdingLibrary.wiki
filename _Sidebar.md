@@ -8,6 +8,7 @@
     * [Defensive AI](https://github.com/sherman5/MeleeModdingLibrary/wiki/Defensive AI)
 * [Reducing Code Size](https://github.com/sherman5/MeleeModdingLibrary/wiki/Reducing Code Size)
 * [Calling print()](https://github.com/sherman5/MeleeModdingLibrary/wiki/Calling print())
+* [Error Handling](https://github.com/sherman5/MeleeModdingLibrary/wiki/Error Handling)
 * [Unit Testing](https://github.com/sherman5/MeleeModdingLibrary/wiki/Unit Testing)
 * [Debugging](https://github.com/sherman5/MeleeModdingLibrary/wiki/Debugging)
 * [FAQ](https://github.com/sherman5/MeleeModdingLibrary/wiki/FAQ)
