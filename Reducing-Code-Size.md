@@ -35,7 +35,7 @@ First, you must account for the memory that is allocated internally in the Melee
 
 `addLogic`, `addMove` located in `AI.h` - The logic and inputs stored in an `AI` struct are kept on the heap. This takes up a considerably smaller portion of the heap than `print()` but still needs to be accounted for. Each `Logic` struct has a size of 24 bytes. The size of the array holding the AI's logic increases as follows: 1, 3, 7, 15, 31. So if your AI has to hold 16 logic rules at one time, it will occupy `31 * 24 = 744 bytes` on the heap. Each `ControllerInput` has a size of 8 bytes and the array is allocated the same way as the logic one. Thus, if the largest move used has 15 distinct inputs, the input array will have size `15 * 8 = 120 bytes`. Both of these size estimates are more than large enough for most programs. The total recommended size then is `2 * (744 + 120) = 1728`.
 
-If your code never calls `print` then `1728 bytes` is the recommended size of your heap. If print is called you will need a bigger heap (unless you use less than 5 lines), but remember 4/5 of the heap is unused by `print` and that should be enough for the AI in most cases.
+If your code never calls `print` then `1728 bytes` is the recommended minimum size of your heap. If print is called you will need a bigger heap (unless you use less than 5 lines), but remember 4/5 of the heap is unused by `print` and that should be enough for the AI in most cases.
 
 After accounting for the memory allocation in the library, you should do similar calculations for allocation that you do. Remember, if making the heap larger doesn't prevent your code from injecting then it can only help to make your code more stable. 
 
