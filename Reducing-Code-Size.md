@@ -45,6 +45,7 @@ One possible way to avoid this whole problem is to shrink Melee's heap and use t
 
 ## Compiler Optimization
 
+Perhaps the easiest way to shrink your code size is enabling compiler optimization `-O0, -O1, -O2, -O3, -Os`.
 ## Writing Fragmented Code
 
 On one hand, unnecessary functions add code since its takes a few lines of assembly to set up a function call. On the other hand, it is much easier to inject many small pieces of code than a single large piece. Every function must be injected into a continuous region of memory. Two smaller functions can be injected into separate regions of memory. The two smaller functions will take more total size, but may be easier to inject. So how do you know when to make this trade off? If your code is failing to inject but the total size of your code is smaller than the total size of your memory regions, consider finding ways to fragment your code more. This is done by breaking up functions and large variables (arrays declared in a global scope).
