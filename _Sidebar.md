@@ -6,7 +6,7 @@
     * [DI](https://github.com/sherman5/MeleeModdingLibrary/wiki/DI)
     * [Recovery](https://github.com/sherman5/MeleeModdingLibrary/wiki/Recovery)
     * [Defensive AI](https://github.com/sherman5/MeleeModdingLibrary/wiki/Defensive AI)
-    * [.iso Reference](https://github.com/sherman5/MeleeModdingLibrary/wiki/.iso Reference)
+    * [.iso Checksums](https://github.com/sherman5/MeleeModdingLibrary/wiki/.iso Reference)
 * [Reducing Code Size](https://github.com/sherman5/MeleeModdingLibrary/wiki/Reducing Code Size)
 * [Calling print()](https://github.com/sherman5/MeleeModdingLibrary/wiki/Calling print())
 * [Error Handling](https://github.com/sherman5/MeleeModdingLibrary/wiki/Error Handling)
