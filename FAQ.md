@@ -21,3 +21,7 @@ You can also use `MML_VERSION_CHECK(major, minor)` to get a true/false of whethe
 ## Why not use the libraries that come with devkitPPC?
 
 It is possible to use these libraries *in theory*, but in practice this may result in unnecessarily large code - making it difficult to inject in the small amount of space available. The most important thing about writing mods for SSBM is code size, not accuracy or speed. `libmml` was written with this in mind. The speed and accuracy of the code in `libmml` is acceptable, and the code size is optimized as much as it can be (at least that is the primary goal).
+
+First example: calling the `sin` function in `libmml` (MeleeModdlingLibrary) adds 48 lines of assembly code (192 bytes). Calling the equivalent `sinf` function in `libm` (default library in devkitPPC) adds 541 lines of assembly code (2164 bytes). The `sin` function in `libmml` is so much smaller because it can take advantage of the `sin` function which already exists in the code for melee.
+
+Second example: calling the `asin` function in `libmml` adds 105 lines of assembly code (420 bytes). Calling the equivalent `asinf` function in `libm` adds 765 lines of assembly code (3060 bytes). In this case, there is no native `asin` function, `libmml` has its own implementation. The reason its so much smaller is `libmml` sacrifices some accuracy and speed in order to reduce the lines of code. Even with such a dramatic reduction, the error is small: Absolute error <= 6.7e-5 (according to http://http.developer.nvidia.com/Cg/acos.html).
