@@ -1,1 +1,1 @@
-## Initialize Variables
+## Initialize Global (non-static) Variables
