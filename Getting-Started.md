@@ -20,6 +20,8 @@ For reference, the checksum value of SSBM v1.02 is d5b82501ab04cee0. You can che
 
 If you ever encounter run time errors with your code, the first thing to try is to restore the .iso to its vanilla state and re-run `wiimake`.
 
+## Download the release of MeleeModdingLibrary
+
 ## Next Section
 
 Now that you have `wiimake` installed and your backup iso, it's time to start with a simple example.
