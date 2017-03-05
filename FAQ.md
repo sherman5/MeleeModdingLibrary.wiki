@@ -18,7 +18,7 @@ You can also use `MML_VERSION_CHECK(major, minor)` to get a true/false of whethe
 
 ## How do I report bugs in the library?
 
-If you are familiar with [GitHub Issues](https://guides.github.com/features/issues/) please use this for reporting errors in the library. Any bugs in the tutorial can be addressed in the **tutorial_help** channel on the [Discord](https://discord.gg/gJXR77v), and in general the Discord is the best place to bring up bugs outside the issue system.
+If you are familiar with [GitHub Issues](https://guides.github.com/features/issues/) please use this for reporting errors in the library. Any bugs in the tutorial can be addressed in the **tutorial_help** channel on the [Discord](https://discord.gg/gJXR77v) and there is a **bugs** channel if you don't want to use the issue system.
 
 ## Why not use the libraries that come with devkitPPC?
 
