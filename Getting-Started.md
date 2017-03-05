@@ -24,6 +24,6 @@ If you ever encounter run time errors with your code, the first thing to try is 
 
 ## Next Section
 
-Now that you have `wiimake` installed and your backup iso, it's time to start with a simple example.
+Now that you have all the neccesary pieces, it's time to write your first program.
 
-[Next Section: Simple Test Program](https://github.com/sherman5/MeleeModdingLibrary/wiki/Simple Test Program)
+[Next Section: Simple Program](https://github.com/sherman5/MeleeModdingLibrary/wiki/Simple Test Program)
