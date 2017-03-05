@@ -18,6 +18,8 @@ You can also use `MML_VERSION_CHECK(major, minor)` to get a true/false of whethe
 
 ## How do I report bugs in the library?
 
+If you are familiar with [GitHub Issues](https://guides.github.com/features/issues/) please use this for reporting errors in the library. Any bugs in the tutorial can be addressed in the **tutorial_help** channel on the [Discord](https://discord.gg/gJXR77v), and in general the Discord is the best place to bring up bugs outside the issue system.
+
 ## Why not use the libraries that come with devkitPPC?
 
 It is possible to use these libraries *in theory*, but in practice this may result in unnecessarily large code - making it difficult to inject in the small amount of space available. The most important thing about writing mods for SSBM is code size, not accuracy or speed. `libmml` was written with this in mind. The speed and accuracy of the code in `libmml` is acceptable, and the code size is optimized as much as it can be (at least that is the primary goal).
