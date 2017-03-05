@@ -3,7 +3,7 @@ This tutorial highlights many of the useful features in the MeleeModdingLibrary.
 ## Contents
 
 * [Getting Started](https://github.com/sherman5/MeleeModdingLibrary/wiki/Getting Started)
-* [Simple Test Program](https://github.com/sherman5/MeleeModdingLibrary/wiki/Simple Test Program)
+* [Simple Program](https://github.com/sherman5/MeleeModdingLibrary/wiki/Simple Program)
 * [Teching](https://github.com/sherman5/MeleeModdingLibrary/wiki/Teching)
 * [DI](https://github.com/sherman5/MeleeModdingLibrary/wiki/DI)
 * [Recovery](https://github.com/sherman5/MeleeModdingLibrary/wiki/Recovery)
