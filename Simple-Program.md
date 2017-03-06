@@ -70,7 +70,7 @@ The [INIT_AI](https://sherman5.github.io/MeleeModdingLibrary/ai_8h.html#a7295548
 
 ## Adding Logic
 
-This is the core mechanism by which the AI makes decisions. By design, the library wraps up all functionality required to make an AI, but the user still needs to provide the rules by which the AI makes decisions. A [Logic]() struct is a simple way to encode if-then logic. Our example looks like:
+This is the core mechanism by which the AI makes decisions. By design, the library wraps up all functionality required to make an AI, but the user still needs to provide the rules by which the AI makes decisions. A [Logic](https://sherman5.github.io/MeleeModdingLibrary/logic_8h.html#struct_logic) struct is a simple way to encode if-then logic. Our example looks like:
 
 ```
 static Logic respawnLogic = 
@@ -215,7 +215,7 @@ REGIONS =
 
 This is a standard list of regions in SSBM v1.02. The debug menu data is overwritten along with tournament mode, but this gives enough room for us to work with.
 
-Next we want to tell `wiimake` about any addresses we want to overwrite (equivalent to [DOL modding]()).
+Next we want to tell `wiimake` about any addresses we want to overwrite (equivalent to [DOL modding](https://smashboards.com/threads/the-dol-mod-topic.326347/)).
 
 ```
 ; debug menu replaces tournament mode
@@ -281,9 +281,9 @@ First, `_main` is injected at 80377998. This address is in between the game read
 
 `endGame` is a function in the library. This must be placed at a point in the code which is executed when a game ends. It sets important global variables that tell the AI when it is in or out of a game. The instruction at 801b15cc tells Melee to branch to the results screen. We overwrite it with 38800000 which tells Melee to skip the results screen. Thus, we accomplish two things here.
 
-`display` is the function that loads in our output stream to the address the debug menu looks at. This way we can overwrite the debug menu strings/tables since they will never be called, and it sets up the debug menu (called by clicking tournament mode) to be replaced with our output stream. Any calls to [print]() will put text here.
+`display` is the function that loads in our output stream to the address the debug menu looks at. This way we can overwrite the debug menu strings/tables since they will never be called, and it sets up the debug menu (called by clicking tournament mode) to be replaced with our output stream. Any calls to [print](https://sherman5.github.io/MeleeModdingLibrary/group___calls_malloc.html#ga85d50a09cb925cd08d803c5a8fd01da7) will put text here.
 
-The final config file is [here]().
+The final config file is [here](https://github.com/sherman5/MeleeModdingLibrary/blob/master/tutorials/SimpleProgram/SimpleProgram.ini).
 
 ## Creating the program
 
@@ -291,7 +291,7 @@ Now that the config file is complete we simply run:
 
 `wiimake [MELEE.ISO] SimpleProgram.ini`
 
-and we have created out first program! Load up this iso and enter a game on a valid stage and set player 2 to cpu Falco/Fox/Marth/Falcon. This cpu should do nothing except jump down from the re-spawn platform. See [iso reference]() to verify that your iso was built correctly.
+and we have created out first program! Load up this iso and enter a game on a valid stage and set player 2 to cpu Falco/Fox/Marth/Falcon. This cpu should do nothing except jump down from the re-spawn platform. See [iso reference](https://github.com/sherman5/MeleeModdingLibrary/wiki/.iso%20Reference) to verify that your iso was built correctly.
 
 ## Next Section
 
