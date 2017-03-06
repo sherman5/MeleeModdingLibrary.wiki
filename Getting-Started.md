@@ -22,7 +22,7 @@ If you ever encounter run time errors with your code, the first thing to try is 
 
 ## Download the release of MeleeModdingLibrary
 
-All of the `libmml` releases are on the [release page](). This tutorial is written for `v1.0.0`. Please refer to the [FAQ]() to see which versions of the library are compatible with this tutorial.
+All of the `libmml` releases are on the [release page](https://github.com/sherman5/MeleeModdingLibrary/releases). This tutorial is written for `v1.0.0`. Please refer to the [FAQ]() to see which versions of the library are compatible with this tutorial.
 
 Download either the `.tar.gz` or `.zip` file and unpack. The release contains all the tutorial code, but you may wish to re-write it yourself.
 
