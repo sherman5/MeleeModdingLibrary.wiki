@@ -48,6 +48,34 @@ static void init()
 }
 ```
 
-[initHeap](https://sherman5.github.io/MeleeModdingLibrary/system_8h.html#a8848565f840ad3ae3483237a47a92ca3) takes a pointer to the lower and uppper limit of the heap. There are [several ways](https://github.com/sherman5/MeleeModdingLibrary/wiki/Reducing%20Code%20Size#shrinking-melees-heap) of reserving enough space for your heap, but the simplest is just to declare your own variable in the global scope. In this case, `heap` is 2000 bytes long and we pass a pointer to the beginning and end of `heap` to the `initHeap` function. Now any calls to [malloc, calloc or realloc](https://sherman5.github.io/MeleeModdingLibrary/system_8h.html#a7ac38fce3243a7dcf448301ee9ffd392) will allocate space in this region.
+[initHeap](https://sherman5.github.io/MeleeModdingLibrary/system_8h.html#a8848565f840ad3ae3483237a47a92ca3) takes a pointer to the lower and uppper limit of the heap. There are [several ways](https://github.com/sherman5/MeleeModdingLibrary/wiki/Reducing%20Code%20Size#shrinking-melees-heap) of reserving enough space for your heap, but the simplest is just to declare your own variable in the global scope. In this case, `heap` is 2000 bytes long and we pass a pointer to the beginning and end of `heap` to the `initHeap` function. Now any calls to [malloc, calloc or realloc](https://sherman5.github.io/MeleeModdingLibrary/system_8h.html#a7ac38fce3243a7dcf448301ee9ffd392) will allocate space in this region. 
+
+Even if you never call `malloc` there are a few functions in the library that call `malloc`. If you ever call one of these [functions](https://sherman5.github.io/MeleeModdingLibrary/group___calls_malloc.html) you will need to initialize the heap first.
+
+## Declaring the AI
+
+We want the [AI](https://sherman5.github.io/MeleeModdingLibrary/ai_8h.html#struct_a_i) to live in the global scope, otherwise the AI would not be able to "remember" information from previous frames and would have to make an independent decision every frame. The declaration looks like:
+
+```
+#include <mml/ai.h>
+
+static AI cpuPlayer = INIT_AI(2, FALCO | FOX | MARTH | FALCON);
+```
+
+The [INIT_AI](https://sherman5.github.io/MeleeModdingLibrary/ai_8h.html#a729554879315733b3760b7e5e2927495) macro allows for simple initialization. In this case, our AI will play as port 2 and only use characters Falco, Fox, Marth, and Falcon. If the game is loaded with one of these characters on a legal stage, the AI will take over.
+
+## Adding Logic
+
+This is the core mechanism by which the AI makes decisions. By design, the library wraps up all functionality required to make an AI, but the user still needs to provide the rules by which the AI makes decisions. A [Logic]() struct is a simple way to encode if-then logic. Our example looks like:
+
+```
+static Logic respawnLogic = 
+{
+    {&actionStateEq, .arg1.u = 2, .arg2.u = _AS_RebirthWait},
+    {&addMove, .arg1.p = &cpuPlayer, .arg2.p = &_mv_shortHop}
+};
+```
+
+
 [Next Section: Teching](https://github.com/sherman5/MeleeModdingLibrary/wiki/Teching)
 
