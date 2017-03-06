@@ -11,6 +11,7 @@
 * [Importance of Variable Scope](https://github.com/sherman5/MeleeModdingLibrary/wiki/Importance of Variable Scope)
 * [Calling print()](https://github.com/sherman5/MeleeModdingLibrary/wiki/Calling print())
 * [Calling addMove()](https://github.com/sherman5/MeleeModdingLibrary/wiki/Calling addMove())
+* [Accessing Game Data](https://github.com/sherman5/MeleeModdingLibrary/wiki/Accessing Game Data)
 * [Error Handling](https://github.com/sherman5/MeleeModdingLibrary/wiki/Error Handling)
 * [Unit Testing](https://github.com/sherman5/MeleeModdingLibrary/wiki/Unit Testing)
 * [Debugging](https://github.com/sherman5/MeleeModdingLibrary/wiki/Debugging)
