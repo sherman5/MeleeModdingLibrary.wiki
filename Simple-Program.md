@@ -173,14 +173,129 @@ void _main()
 }
 ```
 
+Whenever `_main` is called, it first checks if in needs to run the initialization function. Then it checks if the `AI` needs instructions (happens whenever the AI has no logic or moves queued up). If the `AI` does need logic, it calls the `loadDefaultLogic` function that gives the `AI` its basic instructions. Finally, the `AI` is updated - all its logic is processed and it's inputs for that frame are written to the controller.
 
+In our case, the default logic looks like:
 
+```
+static Logic respawnLogic = 
+{
+    {&actionStateEq, .arg1.u = 2, .arg2.u = _AS_RebirthWait},
+    {&addMove, .arg1.p = &cpuPlayer, .arg2.p = &_mv_shortHop}
+};
 
+static void loadDefaultLogic()
+{
+    addLogic(&cpuPlayer, &respawnLogic);
+}
+```
 
+It is important to declare `Logic` in the global scope, for more info see [Data in Smaller than Code](https://github.com/sherman5/MeleeModdingLibrary/wiki/Reducing%20Code%20Size#data-is-smaller-than-code).
 
+## Configuration File
 
+Now that our source file is complete (see [here](https://github.com/sherman5/MeleeModdingLibrary/blob/master/tutorials/SimpleProgram/SimpleProgram.c) for complete file) it is time to create the configuration file for `wiimake`. This file will basically be the same for each program in this tutorial. First create a file called `SimpleProgram.ini`.
 
+The first variable we need to define is our available memory regions. This tells `wiimake` which addresses in can overwrite.
 
+```
+REGIONS =
+
+    8022887c-80228920 ; unused code
+    8032c848-8032c87c ; unused code
+    8032dcb0-8032ddb8 ; unused code
+    8032ed8c-8032ee8c ; unused code
+    80393a5c-80393c0c ; unused code
+    803fa3e8-803fc2e8 ; debug menu tables/strings
+    803fc420-803fdc18 ; debug menu tables/strings
+    803001dc-80301e40 ; debug menu functions
+    801910e0-8019af4c ; tournament mode
+    8040a950-8040bf4c ; unknown
+```
+
+This is a standard list of regions in SSBM v1.02. The debug menu data is overwritten along with tournament mode, but this gives enough room for us to work with.
+
+Next we want to tell `wiimake` about any addresses we want to overwrite (equivalent to [DOL modding]()).
+
+```
+; debug menu replaces tournament mode
+
+8022d638 = 38000006
+
+; unlock all characters and stages, random stage select
+
+801648c8 = 38a007ff
+801644bc = 38a007ff
+80173580 = 38a007ff
+
+; default settings (pause on)
+
+803d4a48 = 00340100
+803d4a4c = 04000a00
+803d4a50 = 08010100
+803d4a60 = ff000000
+803d4a70 = 00000000
+803d4a78 = e70000b0
+
+; spoof controllers
+
+80376bd4 = 38000000
+80376bdc = 38000000
+80376bf0 = 380000d8
+80376c04 = 38000001
+
+; boot to CSS
+
+801bfa20 = 38600002
+```
+
+Note that the debug menu replaces the tournament mode option, so now it is safe to overwrite tournament mode as it is no longer accessible to the user. It is also neccesary to have a "spoofed" controller plugged in to port 2 or else the AI has not way of sending input. Any other DOL mods are just for convenience.
+
+Next we need to tell `wiimake` how to compile and link our code:
+
+```
+SOURCES = SimpleProgram.c
+
+LIBRARIES = ../../libmml.a
+
+INCLUDE_PATHS = ../../include/
+
+COMPILER_FLAGS = -std=c99 -fno-builtin -fmerge-constants -Werror
+
+LINKER_FLAGS =
+```
+
+This says that are only source file is `SimpleProgram.c`. It also gives `wiimake` the path to the library for linking, and the path to the `include` folder of the library for compiling. Finally, we can pass flags to the compiler and linker. `-fno-builtin` is essential since the library overwrites many built-in functions. `-fmerge-constants` helps with large constants in the `.data` section of the executable (especially useful with strings). `-Werror` is important since warnings are more serious when programming in this kind of environment.
+
+The last piece of the config file is for the fixed symbols. This tells `wiimake` which functions in our code we want set up branches too from the original melee source code.
+
+```
+FIXED_SYMBOLS =
+
+    _main 80377998 7ee3bb78
+    endGame 801b15cc 38800000
+    display 801a633c 7c7f1b78
+```
+
+First, `_main` is injected at 80377998. This address is in between the game reading the controller and processing the input. It allows for controller overwrites to work. 7ee3bb78 is the instruction originally at 80377998.
+
+`endGame` is a function in the library. This must be placed at a point in the code which is executed when a game ends. It sets important global variables that tell the AI when it is in or out of a game. The instruction at 801b15cc tells Melee to branch to the results screen. We overwrite it with 38800000 which tells Melee to skip the results screen. Thus, we accomplish two things here.
+
+`display` is the function that loads in our output stream to the address the debug menu looks at. This way we can overwrite the debug menu strings/tables since they will never be called, and it sets up the debug menu (called by clicking tournament mode) to be replaced with our output stream. Any calls to [print]() will put text here.
+
+The final config file is [here]().
+
+## Creating the program
+
+Now that the config file is complete we simply run:
+
+`wiimake [MELEE.ISO] SimpleProgram.ini`
+
+and we have created out first program! Load up this iso and enter a game on a valid stage and set player 2 to cpu Falco/Fox/Marth/Falcon. This cpu should do nothing except jump down from the re-spawn platform. See [iso reference]() to verify that your iso was built correctly.
+
+## Next Section
+
+Now that you've gotten the hang of writing a mod, let's make something useful. The next section creates an AI that can tech.
 
 [Next Section: Teching](https://github.com/sherman5/MeleeModdingLibrary/wiki/Teching)
 
