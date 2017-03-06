@@ -12,7 +12,7 @@ Now that we have an AI that drops down from the re-spawn platform, let's add the
 
 [calling addMove()](https://github.com/sherman5/MeleeModdingLibrary/wiki/Calling-addMove())
 
-[Logic action behavior](https://github.com/sherman5/MeleeModdingLibrary/wiki/Debugging#calling-logicaction-clears-ai)
+[AI Behavior when Calling Logic](https://github.com/sherman5/MeleeModdingLibrary/wiki/Debugging#calling-logicaction-clears-ai)
 
 ## Basic Structure
 
