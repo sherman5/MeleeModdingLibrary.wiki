@@ -76,6 +76,63 @@ static Logic respawnLogic =
 };
 ```
 
+In order to understand that, let's break down what exactly is in a `Logic` struct.
+
+```
+typedef struct
+{
+    FunctionCall condition;
+    FunctionCall action;
+
+} Logic;
+```
+
+This is the definition of the struct. Don't worry about the specifics of what a `FunctionCall` is yet. Basically, `Logic` is a struct that encodes if-then logic. `condition` is a call to a function that returns a `bool` value. `action` is a call to a function that happens if `condition` is true. Basically this is equivalent to the statement:
+
+```
+if (condition())
+{
+    action()
+}
+```
+
+However, encoding that in a struct provides much more flexibility and much smaller code.
+
+The definition of `FunctionCall` is:
+
+```
+typedef struct
+{
+    void* function;
+    FunctionArg arg1;
+    FunctionArg arg2;
+    
+} FunctionCall;
+```
+
+Basically, it is a [function pointer]() along with 2 arguments. `FunctionArg` is a union of 32-bit data types 
+
+
+typedef union
+{
+    u32 u;
+    s32 s;
+    f32 f;
+    void* p;
+
+} FunctionArg
+
+
+
+Those are the 3 structs you need to understand.
+
+
+
+
+
+
+
+
 
 [Next Section: Teching](https://github.com/sherman5/MeleeModdingLibrary/wiki/Teching)
 
