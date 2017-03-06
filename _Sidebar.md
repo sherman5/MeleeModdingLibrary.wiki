@@ -8,6 +8,7 @@
     * [Defensive AI](https://github.com/sherman5/MeleeModdingLibrary/wiki/Defensive AI)
     * [.iso Reference](https://github.com/sherman5/MeleeModdingLibrary/wiki/.iso Reference)
 * [Reducing Code Size](https://github.com/sherman5/MeleeModdingLibrary/wiki/Reducing Code Size)
+* [Importance of Variable Scope](https://github.com/sherman5/MeleeModdingLibrary/wiki/Reducing Code Size)
 * [Calling print()](https://github.com/sherman5/MeleeModdingLibrary/wiki/Calling print())
 * [Error Handling](https://github.com/sherman5/MeleeModdingLibrary/wiki/Error Handling)
 * [Unit Testing](https://github.com/sherman5/MeleeModdingLibrary/wiki/Unit Testing)
