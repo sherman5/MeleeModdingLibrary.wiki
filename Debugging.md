@@ -1,3 +1,3 @@
-## Initialize Global (non-static) Variables
+## Initialize Non-Static Global Variables
 
 ## Add INDEFINITE Move Directly from Logic
