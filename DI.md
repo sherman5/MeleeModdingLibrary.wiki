@@ -47,8 +47,39 @@ void hitDI(AI* player)
 }
 ```
 
-This is the function for DI'ing all hits. First we need to know the percent and knockback angle of the move the AI was hit with. Then we calculate the percent chance we combo DI. This is based only on the current percent of the AI. We then normalize it so it is between 0 and 1. Then the direction of DI is set based on the this probability. `_mv_hitDI` is one frame so it is not necessary to have any clean up logic.
+This is the function for DI'ing all hits. First we need to know the percent and knockback angle of the move the AI was hit with. Then we calculate the percent chance we combo DI. This is based only on the current percent of the AI. We then normalize it so it is between 0 and 1. Then the direction of DI is set based on the this probability. `_mv_hitDI` is one frame so it is not necessary to have any "clean up" logic. The helper functions are defined as follows:
 
+```
+#define SAKURAI_ANGLE 0x0169
+
+static float getKnockBackAngle(u32 port)
+{
+    u32 rawAngle = _gameState.playerData[port]->knockbackAngle;
+    float direction = _gameState.playerData[port]->damageDirection;
+
+    if (rawAngle == SAKURAI_ANGLE) {rawAngle = 45;}
+
+    return (float) rawAngle - (1.f + direction) * 90.f;
+}
+
+#define AI_X     (_gameState.playerData[player->port]->coordinates.x)
+#define OPP_X    (_gameState.playerData[player->opponent]->coordinates.x)
+static float getComboDI(AI* player, float knockback)
+{
+    return AI_X < OPP_X ? 225.f : 315.f;
+}
+
+static float getSurvivalDI(AI* player, float knockback)
+{
+    return AI_X < OPP_X ? 45.f : 135.f;
+}
+```
+
+At this point, the DI decision is very simple: down and away for combo DI, up and in for survival DI. This gives decent results and the structure here allows for easy expansion.
+
+Next we have the logic for DI'ing throws:
+
+```
 Logic throwDiLogic =
 {
     {&actionStateEq, .arg1.u = 2, .arg2.u = _AS_CaptureWaitLw},
@@ -62,8 +93,24 @@ Logic stopThrowDiLogic =
 };
 ```
 
-` `throwDiLogic` says to call `throwDI` when player 2 is currently being grabbed.
+These rules tell the AI to call `throwDI` when the AI is grabbed and `stopThrowDI` when the player is about to be released. The problem is the breakout frame hits 0 before the player is actually released so we cannot immediately release the control stick. `stopThrowDI` simply releases the control stick slightly delayed.
 
+```
+void throwDI(AI* player)
+{
+    SET_THROW_DI_DIR(chance(0.5f) ? 0.f : 180.f);        
+    addMove(player, &_mv_throwDI);
+    addLogic(player, &stopThrowDiLogic);
+}
+
+void stopThrowDI(AI* player)
+{
+    resetAfterFrameLogic.condition.arg1.u = CURRENT_FRAME + 10;
+    addLogic(player, &resetAfterFrameLogic);
+}
+```
+
+The AI picks right or left with a 50/50 chance when DI'ing throws. The AI resets 10 frames after the breakout counter hits 0.
 
 ## Creating the Program
 
