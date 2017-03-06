@@ -28,7 +28,7 @@ Logic hitDiLogic =
 };
 ```
 
-hitDiLogic` says to call `hitDI` when player 2 has one frame of hitlag remaining.
+`hitDiLogic` says to call `hitDI` when player 2 has one frame of hitlag remaining.
 
 ```
 void hitDI(AI* player)
