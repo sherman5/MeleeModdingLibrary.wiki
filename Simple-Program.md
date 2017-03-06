@@ -10,7 +10,11 @@ Note that this AI will not do anything else. Our AI will completely overwrite th
 
 ## Background Knowledge
 
-It is extremely important to understand [variable scope](https://github.com/sherman5/MeleeModdingLibrary/wiki/Importance%20of%20Variable%20Scope) and [the static keyword](http://stackoverflow.com/a/572559). 
+It is extremely important to understand [variable scope](https://github.com/sherman5/MeleeModdingLibrary/wiki/Importance%20of%20Variable%20Scope) and [the static keyword](http://stackoverflow.com/a/572559).
+
+[Function Pointers](http://www.cprogramming.com/tutorial/function-pointers.html)
+
+[Unions](https://www.tutorialspoint.com/cprogramming/c_unions.htm) 
 
 ## Basic Structure
 
@@ -110,9 +114,9 @@ typedef struct
 } FunctionCall;
 ```
 
-Basically, it is a [function pointer]() along with 2 arguments. `FunctionArg` is a union of 32-bit data types 
+Basically, it is a [function pointer](http://www.cprogramming.com/tutorial/function-pointers.html) along with 2 arguments. `FunctionArg` is a [union](https://www.tutorialspoint.com/cprogramming/c_unions.htm) of 32-bit data types that allows for multiple different data types to be the argument of a function.
 
-
+```
 typedef union
 {
     u32 u;
@@ -121,10 +125,54 @@ typedef union
     void* p;
 
 } FunctionArg
+```
 
+Now that we know what is in a `Logic` struct, let's re-examine our example:
 
+```
+static Logic respawnLogic = 
+{
+    {&actionStateEq, .arg1.u = 2, .arg2.u = _AS_RebirthWait},
+    {&addMove, .arg1.p = &cpuPlayer, .arg2.p = &_mv_shortHop}
+};
+```
 
-Those are the 3 structs you need to understand.
+The `condition` function of `respawnLogic` checks if the action state of player 2 is equal to `RebirthWait` (aka waiting on the platform). The `action` function of `respawnLogic` adds the move "short hop" to the `cpuPlayer`.
+
+This means that every frame the following if-then statement is called:
+
+```
+if (actionStateEq(2, _AS_RebirthWait))
+{
+    addMove(&cpuPlayer, &_mv_shortHop);
+}
+```
+
+## AI structure
+
+The basic structure of any program that uses an `AI` is:
+
+```
+static void init()
+{
+    ...
+}
+
+static void loadDefaultLogic()
+{
+    ...
+}
+
+void _main()
+{
+    if (!init_run) { init(); }
+
+    if (needLogic(&cpuPlayer)) { loadDefaultLogic(); }
+
+    updateAI(&cpuPlayer);
+}
+```
+
 
 
 
