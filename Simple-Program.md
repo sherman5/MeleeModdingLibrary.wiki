@@ -8,7 +8,7 @@ Note that this AI will not do anything else. Our AI will completely overwrite th
 
 ## Background Knowledge
 
-It is extremely important to understand [variable scope]() and [the static keyword](http://stackoverflow.com/a/572559). 
+It is extremely important to understand [variable scope](https://github.com/sherman5/MeleeModdingLibrary/wiki/Importance%20of%20Variable%20Scope) and [the static keyword](http://stackoverflow.com/a/572559). 
 
 ## Basic Structure
 
