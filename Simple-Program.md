@@ -26,6 +26,22 @@ void _main()
 }
 ```
 
+Most of the mods you ever create will start with this basic structure. Initialization is primarily used for creating the heap, but there could be many other things that need to be done the first time `_main` is called. In our case we just need to initialize the heap. Our initialization function will be:
+
+```
+#include <mml/system.h>
+#include <mml/gctypes.h>
+
+static char heap[2000];
+static bool init_run = false;
+
+static void init()
+{
+    initHeap(heap, heap + sizeof(heap));
+    init_run = true;
+}
+```
+
 
 [Next Section: Teching](https://github.com/sherman5/MeleeModdingLibrary/wiki/Teching)
 
