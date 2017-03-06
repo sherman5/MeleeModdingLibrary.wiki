@@ -6,6 +6,10 @@ To start we will create an AI that drops down from the re-spawn platform. This i
 
 Note that this AI will not do anything else. Our AI will completely overwrite the default cpu player, so if no moves were given to the AI nothing would happen at all.
 
+## Background Knowledge
+
+It is extremely important to understand [variable scope]() and [the static keyword](http://stackoverflow.com/a/572559). 
+
 ## Basic Structure
 
 First step is to create a file called `SimpleProgram.c`. This will be the source file that contains `_main()` (equivalent to `main` in a normal C program - [see FAQ](https://github.com/sherman5/MeleeModdingLibrary/wiki/FAQ#why-use-_main-instead-of-main)). The basic structure of this file looks like:
