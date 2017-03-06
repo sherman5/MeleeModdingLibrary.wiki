@@ -14,8 +14,8 @@ The header file for `DI.c` will look like:
 
 ```
 void hitDI(AI* ai);
-void throwDI(AU* ai);
-void stopThrowDI();
+void throwDI(AI* ai);
+void stopThrowDI(AI* ai);
 ```
 
 The first two functions are called when the cpu is hit by a move or thrown. Unfortunately, the nature of DI'ing a throw is a little strange, and so we need another function to detect once its possible to stop DI'ing for the throw. DI'ing the hit it more simple: right before hitlag ends we input a direction for a single frame.
