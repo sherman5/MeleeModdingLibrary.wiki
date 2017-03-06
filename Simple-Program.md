@@ -48,6 +48,6 @@ static void init()
 }
 ```
 
-[initHeap](https://sherman5.github.io/MeleeModdingLibrary/system_8h.html#a8848565f840ad3ae3483237a47a92ca3) takes a pointer to the lower and uppper limit of the heap. There are [several ways]() of reserving enough space for your heap, but the simplest is just to declare your own variable in the global scope. In this case, `heap` is 2000 bytes long and we pass a pointer to the beginning and end of `heap` to the `initHeap` function. Now any calls to [malloc, calloc or realloc]() will allocate space in this region.
+[initHeap](https://sherman5.github.io/MeleeModdingLibrary/system_8h.html#a8848565f840ad3ae3483237a47a92ca3) takes a pointer to the lower and uppper limit of the heap. There are [several ways](https://github.com/sherman5/MeleeModdingLibrary/wiki/Reducing%20Code%20Size#shrinking-melees-heap) of reserving enough space for your heap, but the simplest is just to declare your own variable in the global scope. In this case, `heap` is 2000 bytes long and we pass a pointer to the beginning and end of `heap` to the `initHeap` function. Now any calls to [malloc, calloc or realloc]() will allocate space in this region.
 [Next Section: Teching](https://github.com/sherman5/MeleeModdingLibrary/wiki/Teching)
 
