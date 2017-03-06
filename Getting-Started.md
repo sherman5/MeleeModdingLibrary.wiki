@@ -30,4 +30,4 @@ Download either the `.tar.gz` or `.zip` file and unpack. The release contains al
 
 Now that you have all the necessary pieces, it's time to write your first program.
 
-[Next Section: Simple Program](https://github.com/sherman5/MeleeModdingLibrary/wiki/Simple Test Program)
+[Next Section: Simple Program](https://github.com/sherman5/MeleeModdingLibrary/wiki/Simple Program)
