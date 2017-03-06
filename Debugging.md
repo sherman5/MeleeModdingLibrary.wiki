@@ -3,3 +3,5 @@
 ## Add INDEFINITE Move Directly from Logic
 
 ## Functions in Logic with `float` Parameters
+
+## Calling Logic.action Clears AI
