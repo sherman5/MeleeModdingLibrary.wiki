@@ -1,4 +1,4 @@
-For a general overview of variable scope in C, see [C Scpoe Rules](https://www.tutorialspoint.com/cprogramming/c_scope_rules.htm). Variable scope is especially important to understand when injecting code into SSBM, because scope means more in this context than in a typical program.
+For a general overview of variable scope in C, see [C Scope Rules](https://www.tutorialspoint.com/cprogramming/c_scope_rules.htm). Variable scope is especially important to understand when injecting code into SSBM, because scope means more in this context than in a typical program.
 
 ```
 char global_array[100];
