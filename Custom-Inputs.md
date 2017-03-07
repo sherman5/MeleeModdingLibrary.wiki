@@ -49,3 +49,22 @@ RawInput raw_shNeutralB[4] =
 Move mv_shLaser = {.inputs = raw_shNeutralB, .size = 4};
 ```
 
+## Run-Time Modification of Moves
+
+Some moves require an input to be decided at run-time. An example in the library is `_mv_upB`. The user must set the direction of the up-b with `SET_UP_B_DIR(x)`. This macro just overwrites the controller state for one of the inputs used in up-b. There is a macro called `OVERWRITE` in `moves.h` that evaluates to 0, but it useful for showing that a certain input is designed to be overwritten.
+
+Let's say we want to make a move for wavedashing. We will use `OVERWRITE` instead of making a direction for the wavedash.
+
+```
+RawInput raw_wavedash[3] = 
+{
+    {X_BUTTON, 0, NO_FLAGS},
+    {OVERWRITE, -1, JUMPSQUAT},
+    {RELEASE, 1, JUMPSQUAT}
+};
+Move mv_wavedash = {.inputs = raw_wavedash, .size = 3};
+#define SET_WAVEDASH_DIR(x) raw_wavedash[2].controller = FULL_STICK | STICK_ANGLE(x)
+```
+
+
+
