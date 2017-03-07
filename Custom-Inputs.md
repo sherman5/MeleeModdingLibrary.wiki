@@ -69,4 +69,5 @@ Move mv_wavedash = {.inputs = raw_wavedash, .size = 3};
 
 This move will immediately press X, then press L and a direction one frame before leaving the ground and release L and the stick 2 frames later.
 
+Both the `RawInput` array and `Move` struct used for wavedash take up a total of 20 bytes. This is equivalent to 5 lines of ASM code. This showcases the efficiency of describing moves in this way.
 
