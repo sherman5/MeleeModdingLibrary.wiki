@@ -572,14 +572,36 @@ See the full recovery [here](https://github.com/sherman5/MeleeModdingLibrary/blo
 
 ## Ledge Option
 
-For now let's make things simple. Whenever the AI is on the ledge is performs a ledgedash
+For now let's make things simple. Whenever the AI is on the ledge is performs a ledgedash.
+
+```
+Logic onLedgeLogic = 
+{
+    {&actionStateEq, .arg1.u = 2, .arg2.u = _AS_CliffWait},
+    {&ledgeOption, .arg1.p = &cpuPlayer}
+};   
+
+void ledgeOption(AI* ai)
+{
+    setGlobalVariables(ai);
+    float ang = rInfo.stageDir > 90.f ? 200.f : 340.f;
+    SET_LEDGEDASH_ANGLE(ang);
+    addMove(ai, &_mv_ledgeDash);
+}
+```
 
 ## Possible Expansions
 
 * make cpu ledgedashes depend on level (lower level = less frame perfect)
+* add more ledge options
+* add ledge teching (could be more general than just teching on recovery attempts)
 
 ## Creating the Program
 
+The full code is [here](https://github.com/sherman5/MeleeModdingLibrary/tree/master/tutorials/Recovery). Run the standard `wiimake` command to build the iso.
+
 ## Next Section
+
+Now that we have all the major pieces, we can put the finishing touches on the AI.
 
 [Next Section: Defensive AI](https://github.com/sherman5/MeleeModdingLibrary/wiki/Defensive AI)
