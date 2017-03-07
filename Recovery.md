@@ -15,6 +15,8 @@
 
 ## Overview
 
+![Example](https://github.com/sherman5/MeleeModdingLibrary/blob/master/wiki/respawn.gif)
+
 This is by far the most complicated portion of the AI. Here we will create recovery flowcharts for Falco, Fox, Marth, and Falcon. There will be a generic flowchart for recovering close to the stage (double jumping back). 
 
 ## Background Knowledge
