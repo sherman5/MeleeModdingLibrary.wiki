@@ -1,6 +1,6 @@
 ## game_state.h
 
-This [file](https://sherman5.github.io/MeleeModdingLibrary/game__state_8h.html) provides access to all of the raw game data. There is a global [GameState](https://sherman5.github.io/MeleeModdingLibrary/game__state_8h.html#struct_game_state) struct declared here - `_gameState`. To keep this up to date you should call [updateGameState](https://sherman5.github.io/MeleeModdingLibrary/game__state_8h.html#accbefc878f661d3cff0d72d5661c1d54) every frame (happens internally if using the AI). 
+This [header](https://sherman5.github.io/MeleeModdingLibrary/game__state_8h.html) provides access to all of the raw game data. There is a global [GameState](https://sherhttps://sherman5.github.io/MeleeModdingLibrary/game__state_8h.html#struct_player_dataman5.github.io/MeleeModdingLibrary/game__state_8h.html#struct_game_state) struct declared here - `_gameState`. To keep this up to date you should call [updateGameState](https://sherman5.github.io/MeleeModdingLibrary/game__state_8h.html#accbefc878f661d3cff0d72d5661c1d54) every frame (happens internally if using the AI). 
 
 `_gameState.stage` is a `Stage` struct. It has the following fields:
 
@@ -14,3 +14,5 @@ This [file](https://sherman5.github.io/MeleeModdingLibrary/game__state_8h.html) 
 `_gameState.playerData` is an array of pointers to [PlayerData](https://sherman5.github.io/MeleeModdingLibrary/game__state_8h.html#struct_player_data) structs. The first element is blank so that way access lines up with player number, i.e. `_gameState.playerData[1]` is player one's data. Remember this is a pointer, e.g. `_gameState.playerData[1]->percent` is the percent of player 1.
 
 ## state_check.h
+
+This [header](https://sherman5.github.io/MeleeModdingLibrary/state__check_8h.html) provides useful functions for checking certain game states within a logic struct. All arguments are `FunctionArg` so these functions are compatible with `Logic` structs.
