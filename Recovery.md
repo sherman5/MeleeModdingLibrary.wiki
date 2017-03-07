@@ -2,7 +2,14 @@
 
 ## Contents
 
-[Overview](https://github.com/sherman5/MeleeModdingLibrary/wiki/Recovery#overview)
+[Overview](https://github.com/sherman5/MeleeModdingLibrary/wiki/Recovery#overview)  
+[Background Knowledge](https://github.com/sherman5/MeleeModdingLibrary/wiki/Recovery#background-knowledge)  
+[General Recovery](https://github.com/sherman5/MeleeModdingLibrary/wiki/Recovery#general-recovery)
+[Falcon Recovery](https://github.com/sherman5/MeleeModdingLibrary/wiki/Recovery#falcon-recovery)  
+[Marth Recovery](https://github.com/sherman5/MeleeModdingLibrary/wiki/Recovery#marth-recovery)  
+[Spacie Recovery](https://github.com/sherman5/MeleeModdingLibrary/wiki/Recovery#spacie-recovery)  
+[Creating the Program](https://github.com/sherman5/MeleeModdingLibrary/wiki/Recovery#creating-the-program)  
+[Next Section](https://github.com/sherman5/MeleeModdingLibrary/wiki/Recovery#next-section)  
 
 ## Overview
 
