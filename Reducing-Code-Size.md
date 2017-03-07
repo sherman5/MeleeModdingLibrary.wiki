@@ -110,5 +110,5 @@ void main()
 
 This version is 56 bytes larger. Why? When `respawnLogic` is declared like this, it is not created at compile time, instead the necessary code to create this struct at run-time must be injected. This takes up more space than just the size of the `Logic` struct.
 
-That being said, if your variable is particularly large and your initialization is particularly simple, it maybe be more efficient to declare the variable inside of a function (as long as it was needed in the global scope). This takes some experimenting to figure out exactly, but this trade-off should always be on your mind.
+That being said, if your variable is particularly large and your initialization is particularly simple, it maybe be more efficient to declare the variable inside of a function (as long as it wasn't needed in the global scope). This takes some experimenting to figure out exactly, but this trade-off should always be on your mind.
 
