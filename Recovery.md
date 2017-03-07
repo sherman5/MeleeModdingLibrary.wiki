@@ -572,7 +572,11 @@ See the full recovery [here](https://github.com/sherman5/MeleeModdingLibrary/blo
 
 ## Ledge Option
 
+For now let's make things simple. Whenever the AI is on the ledge is performs a ledgedash
+
 ## Possible Expansions
+
+* make cpu ledgedashes depend on level (lower level = less frame perfect)
 
 ## Creating the Program
 
