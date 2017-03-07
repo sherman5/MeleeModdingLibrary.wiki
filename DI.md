@@ -3,6 +3,8 @@
 ## Overview
 
 ![good](https://github.com/sherman5/MeleeModdingLibrary/blob/master/wiki/good_di.gif)
+
+
 ![bad](https://github.com/sherman5/MeleeModdingLibrary/blob/master/wiki/bad_di.gif)
 
 The next step is adding DI. The basic logic behind this is two-fold. First, the AI will try to determine if it should combo-di or survival-di, this is based off the percent that the AI is currently at. Next, the AI will determine the angle of DI based on the character orientation.
