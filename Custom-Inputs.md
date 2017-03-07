@@ -19,7 +19,7 @@ typedef struct
 
 A `Move` is simply an array of timed inputs. The only reason it is it's own struct is for the size field. Using `sizeof(inputs) / sizeof(inputs[0])` isn't reliable.
 
-`RawInput` is essentially just a frame and a controller state. 16 bits is enough to represent the controller state - see [controller.h]() for details. There are helpful macros to create a controller state coming from both `controller.h` and `moves.h`. Essentially, the 3 components are `button | stick | angle`. Here the options for each:
+`RawInput` is essentially just a frame and a controller state. 16 bits is enough to represent the controller state - see [controller.h]() for details. There are helpful macros to create a controller state coming from both `controller.h` and `moves.h`. There are 3 components to the state: button, stick, and angle. Here the options for each:
 
 button = `A_BUTTON, B_BUTTON, X_BUTTON, Z_BUTTON, L_BUTTON, START_BUTTON, DPAD_UP, DPAD_DOWN, DPAD_LEFT,  
     DPAD_RIGHT, CSTICK_UP, CSTICK_DOWN, CSTICK_LEFT, CSTICK_RIGHT`
@@ -27,5 +27,13 @@ button = `A_BUTTON, B_BUTTON, X_BUTTON, Z_BUTTON, L_BUTTON, START_BUTTON, DPAD_U
 stick = `TILT_STICK, FULL_STICK`
 
 for angle you can use `STICK_ANGLE(x)` where `x` is in [0, 360].
+
+So if you want to input side-b: `B_BUTTON | FULL_STICK | STICK_ANGLE(180.f)` would be the controller state.
+
+Note that two different buttons cannot be pushed simultaneously.
+
+The other two components of a `RawInput` are related to which frame this controller state should be inputted. `frameOffset` tells the AI how many frames to wait until inputting. `flags` is used for character specific modifications to the `frameOffset`. For instance, `flags = JUMPSQUAT` will result in `frameOffset += character jumpsquat` when this moves gets processed by the AI. These flags are defined in `moves.h` and cannot be user defined.
+
+
 
 ## Controller State
