@@ -23,6 +23,8 @@ This is by far the most complicated portion of the AI. Here we will create recov
 
 [custom inputs](https://github.com/sherman5/MeleeModdingLibrary/wiki/Custom%20Inputs)
 
+[Point math](https://sherman5.github.io/MeleeModdingLibrary/math_8h.html#a7873f9bf36a252b150a02b8d04942990)
+
 ## General Recovery
 
 The main logic for recovery looks like:
@@ -444,12 +446,129 @@ if (rInfo.coords.y > rInfo.ledge.y - 13.f && illusionLength > rInfo.dist
 }
 ```
 
-First let's look at `illusionProb`. Here's what that formula works out to equal:
+First let's look at `illusionProb`. Here's what that formula works out to:
 
 |         | FALCO | FOX |
 | ------- | ----- | --- |
 |   Jump  |  0.6  | 0.5 |
 | No Jump |  0.4  | 0.3 |
+
+Since Falco's firebird is worse, we always want a higher probability of using side-b. Also, since immediate side-b is better than jump + side-b, we want a higher probability to doing that. These values give reasonable behavior. The if statement just makes sure the AI is close enough and high enough to use side-b, then calls `chance` to see if the AI should side-b based on the above probability.
+
+Now let's look at the details of `illusionRecovery`. This function decides which height the AI will side-b at. Either 1) to the side platform, 2) to the ledge, 3) at a random height.
+
+```
+float u = rand();
+
+if (_gameState.stage.side.height > 1.f
+    && rInfo.coords.y > _gameState.stage.side.height
+    && rInfo.abs_x - _gameState.stage.side.left > length
+    && u < 0.5f)
+{
+    illusionRecoveryLogic.condition.arg2.f =
+        _gameState.stage.side.height - 1.f;        
+}
+```
+That if statement checks that the side platform exists and the AI is in range. Finally, it uses `u < 0.5f` to add some randomness to the decision.
+
+Next the AI calculates the height it should side-b at to hit the ledge. Here we add a new feature: cpu level dependent decisions. Hitting a perfect side-b sweet spot is pretty difficuly, so we will have the cpu make some error to the height calculation based on the level that is set for the cpu.
+
+```
+else if (u < 0.8f)
+{
+    u32 maxError = 18 - 2 * _gameState.playerData[ai->port]->aiLevel;
+
+    illusionRecoveryLogic.condition.arg2.f = rInfo.ledge.y - 15.f
+        + uniform(0.f, (float) maxError);
+}
+```
+
+A level 9 cpu will make no error and a level 1 cpu will make an error between (0, 16). This makes it easier to edgeguard lower level cpu's.
+
+Finally, the ai will side-b at a random height 20% of the time:
+
+```
+else
+{
+    illusionRecoveryLogic.condition.arg2.f = 
+        uniform(rInfo.ledge.y, rInfo.coords.y);
+}
+```
+
+Next let's let's look at the details of `fireRecovery`. This function decides the height that the AI should begin the up-b.
+
+```
+float fireLength = rInfo.character == FALCO_ID ? 70.f : 90.f;
+
+if (fireLength < rInfo.dist)
+{
+    fireRecoveryLogic.condition.arg2.f = 30.f;
+}
+else 
+{
+    float maxHeight = sqrt(SQUARE(fireLength) - SQUARE(rInfo.dist));
+    maxHeight = fmax(maxHeight - 10.f, 1.f);
+    fireRecoveryLogic.condition.arg2.f = uniform(-maxHeight, maxHeight);
+}
+```
+
+First we check if the AI is even in range of the stage, if its not the AI falls to around 30 and up-b's from there. Otherwise it calculates the maximum height it could hit the ledge from using simple trigonometry. It then decides on a height randomly within the possible bounds.
+
+After the AI decides on a height, it must pick the angle.
+
+```
+Point ledge_pt = {rInfo.ledge.x, rInfo.ledge.y - 10.f};
+Point coord_pt = {rInfo.abs_x, rInfo.coords.y};
+float ledgeAngle = angle(coord_pt, ledge_pt);
+
+float fireLength = rInfo.character == FALCO_ID ? 70.f : 90.f;
+float highAngle = reflectAngle(acos(rInfo.dist / fireLength));
+
+float ang = chance(0.4f) ? ledgeAngle : uniform(ledgeAngle, highAngle);
+```
+
+First the minimum (aka ledge) angle and the maximum angle are calculated. Then the AI picks the ledge angle with a 40% chance and otherwise chooses randomly between the two bounds. 
+
+Next we need to clean the angle because of the dead zones in the controller.
+
+```
+if (ang >  73.f && ang <  85.f) {ang = 73.f;}
+if (ang < 180.f && ang > 163.f) {ang = 163.f;}
+if (ang > 253.f && ang < 265.f) {ang = 253.f;}
+```
+
+and if the AI is too far, we automatically do a 45 degree angle.
+
+`if (rInfo.dist > fireLength) {ang = 135.f;}`
+
+Note that the entire recovery is calculated as if the AI is on the right side of the stage. We need to reflect the angle if the AI is on the left side:
+
+```
+static float reflectAngle(float ang)
+{
+    ang = 180.f - ang;
+    return ang < 0.f ? ang + 360.f : ang;
+}
+
+void spacieFire(AI* ai)
+{
+    ...
+
+    if (rInfo.dist > fireLength) {ang = 135.f;}
+
+    ...
+}
+```
+
+That last thing that needs to be done is resetting the control stick immediately after the firebird/fox starts to move, otherwise the spacie might fast fall past the ledge.
+
+```
+postFireLogic.condition.arg1.u = CURRENT_FRAME + 45;
+addLogic(ai, &postFireLogic);
+addCleanUpLogic(ai);
+```
+
+See the full recovery [here](https://github.com/sherman5/MeleeModdingLibrary/blob/master/tutorials/Recovery/spacieRecovery.c)
 
 ## Ledge Option
 
