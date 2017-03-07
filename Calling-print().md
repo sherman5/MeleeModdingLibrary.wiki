@@ -22,3 +22,5 @@ FIXED_SYMBOLS =
 ```
 
 [display](https://sherman5.github.io/MeleeModdingLibrary/print_8h.html#a1e5b20fed15743656bb6d2e6a6ea6269) should never be called directly.
+
+After all of that is done, any time you select "Tournament Mode" in the game, you will be redirected to the print stream, just like in the example at the top of the page.
