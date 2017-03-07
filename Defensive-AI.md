@@ -2,7 +2,7 @@
 
 ## Overview
 
-![Example](https://fat.gfycat.com/FrayedComposedKittiwake.webm)
+![Example](https://github.com/sherman5/MeleeModdingLibrary/blob/master/wiki/hitstun.gif)
 
 The final step is to make the AI act out of hitstun.
 
