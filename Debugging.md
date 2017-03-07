@@ -4,7 +4,7 @@ Besides throwing errors, using print statements, and unit testing your code, the
 
 # Common Errors
 
-## Initialize Non-Static Global Variables
+### Initialize Non-Static Global Variables
 
 ```
 int global_array[100];
