@@ -1,3 +1,7 @@
+# Debugging Strategies
+
+# Common Errors
+
 ## Initialize Non-Static Global Variables
 
 ```
