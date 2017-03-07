@@ -66,6 +66,7 @@ void init(void)
     initHeap((void*) 0x81780000, (void*) 0x817f8ab0);
     ...
 }
+```
 
 ## Compiler Optimization
 
@@ -76,4 +77,38 @@ Perhaps the easiest way to shrink your code size is enabling compiler optimizati
 On one hand, unnecessary functions add code since its takes a few lines of assembly to set up a function call. On the other hand, it is much easier to inject many small pieces of code than a single large piece. Every function must be injected into a continuous region of memory. Two smaller functions can be injected into separate regions of memory. The two smaller functions will take more total size, but may be easier to inject. So how do you know when to make this trade off? If your code is failing to inject but the total size of your code is smaller than the total size of your memory regions, consider finding ways to fragment your code more. This is done by breaking up functions and large variables (arrays declared in a global scope).
 
 ## Data is Smaller than Code
+
+This is a general principle that applies is most cases. Let's start with an example from [SimpleProgram]() in the tutorial.
+
+```
+static Logic respawnLogic = 
+{
+    {&actionStateEq, .arg1.u = 2, .arg2.u = _AS_RebirthWait},
+    {&addMove, .arg1.p = &cpuPlayer, .arg2.p = &_mv_shortHop}
+};
+
+void main()
+{
+    ...
+}
+```
+
+This is how `respawnLogic` is declared. The size of a `Logic` struct is 24 bytes, and since `respawnLogic` is created at compile time it takes up exactly 24 bytes. What if we changed it too:
+
+```
+void main()
+{
+    Logic respawnLogic = 
+    {
+        {&actionStateEq, .arg1.u = 2, .arg2.u = _AS_RebirthWait},
+        {&addMove, .arg1.p = &cpuPlayer, .arg2.p = &_mv_shortHop}
+    };
+
+    ...
+}
+```
+
+This version is 56 bytes larger. Why? When `respawnLogic` is declared like this, it is not created at compile time, instead the necessary code to create this struct at run-time must be injected. This takes up more space than just the size of the `Logic` struct.
+
+That being said, if your variable is particularly large and your initialization is particularly simple, it maybe be more efficient to declare the variable inside of a function (as long as it was needed in the global scope). This takes some experimenting to figure out exactly, but this trade-off should always be on your mind.
 
