@@ -298,6 +298,7 @@ void marthRecovery(AI* ai)
     {
         ...
     }
+    addCleanUpLogic(ai);
 }
 ```
 
@@ -322,11 +323,87 @@ static void marthSideB(AI* ai)
 
     resetAfterFrameLogic.condition.arg1.u = CURRENT_FRAME + 40;
     addLogic(ai, &resetAfterFrameLogic);
-    addCleanUpLogic(ai);
 }
 ```
 
 This way Marth will hold a direction before hitting side-b. Since we need to call `addCleanUpLogic` (marth could be hit out of side-b, grab ledge, etc...) it is also neccesary to put a hard reset in place. Otherwise, Marth will wait until one of the cleanup logic rules is true. Thus, 40 frames after the side-b the AI will reset and call the top-level `recover`.
+
+Next we define some Logic for double jump and up-b.
+
+```
+Logic marthUpBLogic = 
+{
+    {&belowHeight, .arg1.u = 2},
+    {&marthUpB, .arg1.p = &cpuPlayer}
+};
+
+static float jumpDist = 0.f;
+static float upBdist = 0.f;
+static float upBheight = 0.f;
+
+void marthDoubleJump(AI* ai)
+{
+    if (rInfo.jumps > 0) {doubleJump(ai, jumpDist);}
+    marthUpBLogic.condition.arg2.f = upBheight;
+    addLogic(ai, &marthUpBLogic);
+    addCleanUpLogic(ai);
+}
+
+void marthUpB(AI* ai)
+{
+    setGlobalVariables(ai);
+    float dir = rInfo.dist > upBdist + 25.f ? rInfo.stageDir : 90.f;
+    SET_UP_B_DIR(dir);
+    addMove(ai, &_mv_upB);
+    addCleanUpLogic(ai);
+}
+```
+
+`jumpDist`, `upBdist`, and `upBheight` are all set by `marthRecovery`, since they depend on the particular type of recovery strategy being used. `marthDoubleJump` tells the AI to double jump and queues up an up-b at a `upBheight`. `marthUpB` is very similar to Falcon's up-b.
+
+Finally let's fill in the details for `marthRecovery`
+
+```
+else if (chance(SWEET_SPOT_PROB) || rInfo.dist > 50.f)
+{
+    jumpDist = 25.f;
+    marthDoubleJumpLogic.condition.arg2.f = -60.f;
+
+    upBdist = 0.f;
+    upBheight = -63.f;
+    marthUpBLogic.condition.function = &belowHeight;            
+
+    addLogic(ai, &marthDoubleJumpLogic);
+}
+```
+
+If marth is going for a sweet spot we want to jump about 25 away from the stage, and we use our jump at height -60. We want Marth to up-b to the ledge (`upBdist = 0.f`) and sweet spot the height (`upBheight = -63.f`). Finally we need to specify that Marth should wait until he's below -63 to trigger the upB (`marthUpBLogic.condition.function = &belowHeight`). 
+
+```
+else
+{
+    jumpDist = 13.f;
+    upBdist = -20.f;
+    upBheight = -45.f;
+
+    if (rInfo.jumps > 0)
+    {
+        marthDoubleJumpLogic.condition.arg2.f = -65.f;
+        marthUpBLogic.condition.function = &aboveHeight;
+        addLogic(ai, &marthDoubleJumpLogic);
+    }
+    else
+    {
+        marthUpBLogic.condition.arg2.f = upBheight;
+        marthUpBLogic.condition.function = &belowHeight;            
+        addLogic(ai, &marthUpBLogic);         
+    }
+}
+```
+
+If Marth if going for the stage and has a jump, we want marth to use the jump at -65 and then the upB at -45, however without a jump, as soon as Marth drops below -45 we want him to use the upB.
+
+See the full recovery [here](https://github.com/sherman5/MeleeModdingLibrary/blob/master/tutorials/Recovery/marthRecovery.c)
 
 ## Spacie Recovery
 
