@@ -16,3 +16,5 @@ typedef struct
 ```
 
 A `Move` is simply an array of timed inputs
+
+## Controller State
