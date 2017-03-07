@@ -8,7 +8,7 @@ This [file](https://sherman5.github.io/MeleeModdingLibrary/game__state_8h.html) 
 `_gameState.stage.side.height` = height of side platform  
 `_gameState.stage.side.left` = left limit of *right* side platform   
 `_gameState.stage.side.right` = right limit of *right* side platform  
-`_gameState.top` = same thing but for top platform  
+`_gameState.top...` = same thing but for top platform  
 `_gameState.stage.ledge` = x-coordinate of right ledge
 
 ## state_check.h
