@@ -1,5 +1,16 @@
 [Previous Section: Getting Started](https://github.com/sherman5/MeleeModdingLibrary/wiki/Getting-Started)
 
+## Contents
+
+* [Overview](https://github.com/sherman5/MeleeModdingLibrary/wiki/Simple-Program#overview)  
+* [Background Knowledge](https://github.com/sherman5/MeleeModdingLibrary/wiki/Simple-Program#background-knowledge)  
+* [Basic Structure](https://github.com/sherman5/MeleeModdingLibrary/wiki/Simple-Program#basic-structure)  
+* [Declaring the AI](https://github.com/sherman5/MeleeModdingLibrary/wiki/Simple-Program#declaring-the-ai)  
+* [Adding Logic](https://github.com/sherman5/MeleeModdingLibrary/wiki/Simple-Program#adding-logic)  
+* [AI structure](https://github.com/sherman5/MeleeModdingLibrary/wiki/Simple-Program#ai-structure)  
+* [Creating the Program](https://github.com/sherman5/MeleeModdingLibrary/wiki/Simple-Program#creating-the-program)  
+* [Next Section](https://github.com/sherman5/MeleeModdingLibrary/wiki/Simple-Program#next-section)  
+
 ## Overview
 
 ![Example](https://github.com/sherman5/MeleeModdingLibrary/blob/master/wiki/respawn.gif)
