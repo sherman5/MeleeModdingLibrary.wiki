@@ -10,4 +10,4 @@ There are several advantages to calling `error` or rather `THROW_ERROR` over usi
 
 ## Error Codes
 
-[THROW_ERROR](https://sherman5.github.io/MeleeModdingLibrary/group___calls_malloc.html#ga5960c60c0cdb3fcace0ee191e1ddda0b) allows you to send an error code along with the error message. An error code is just a single bit in a 32-bit number. To see the codes already used by the library, look [here](https://sherman5.github.io/MeleeModdingLibrary/error_8h.html#adbffe66045224563fa6323b2a98d811d). This system allows for 32 unique error codes to be active. You can check if an error code has been throw with `ERROR_THROWN(code)`
+[THROW_ERROR](https://sherman5.github.io/MeleeModdingLibrary/group___calls_malloc.html#ga5960c60c0cdb3fcace0ee191e1ddda0b) allows you to send an error code along with the error message. An error code is just a single bit in a 32-bit number. To see the codes already used by the library, look [here](https://sherman5.github.io/MeleeModdingLibrary/error_8h.html). This system allows for 32 unique error codes to be active. You can check if an error code has been throw with `ERROR_THROWN(code)`
