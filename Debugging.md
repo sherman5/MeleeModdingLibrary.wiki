@@ -2,7 +2,7 @@
 
 Besides throwing errors, using print statements, and unit testing your code, there are a few other methods of debugging. If you run `wiimake` with the option `--save-temps`, then all temporary files used to generate the code will be kept. The most important one is `injected_code.txt`. This contains all of the assembly code that was injected into the game. Now you can step through your code in Dolphin debug mode.
 
-# Common Errors
+## Common Errors
 
 ### Initialize Non-Static Global Variables
 
