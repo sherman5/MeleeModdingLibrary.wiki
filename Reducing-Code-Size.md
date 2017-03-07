@@ -43,6 +43,30 @@ One possible way to avoid this whole problem is to shrink Melee's heap and use t
 
 ## Shrinking Melee's Heap
 
+This is a strategy that should only be used as a last resort, since it is not guaranteed to be stable. Rather than using up precious space in the available memory regions, you can create the heap in a region of the memory that melee uses for it's heap. Currently, we are not able to use the same heap as melee without causing errors, but we can shrink the size of melee's heap and use the leftover space for our heap. Here's how it's done:
+
+```
+void boot(void)
+{
+    limitGameMemory((void*) 0x81780000);
+}
+```
+
+[limitGameMemory](https://sherman5.github.io/MeleeModdingLibrary/system_8h.html#a3602498b5d35b0248468801ffb7b3c92) will set the top address of melee's heap to `0x81780000` instead of `0x817f8ab0`. This gives us 494256 bytes of free memory we can use for the heap. It is not recommended to use any more than this. In fact, use the smallest possible size of your heap when using this method. 
+
+`boot` must be run at the startup of the game, so use this as the `FIXED_SYMBOL` value in your config file:
+
+`boot 80005358 4e800020`
+
+When it comes time to initialize your heap:
+
+```
+void init(void)
+{
+    initHeap((void*) 0x81780000, (void*) 0x817f8ab0);
+    ...
+}
+
 ## Compiler Optimization
 
 Perhaps the easiest way to shrink your code size is enabling compiler optimization `-O0, -O1, -O2, -O3, -Os`. Simply add one of these flags to `CFLAGS` in your `*.ini` file used with `wiimake`. In addition to optimizing your own code, you can link against optimized versions of `libmml`. The MeleeModdingLibrary distribution comes with different libraries for different levels of optimization. For example, `libmml_O1.a` means the library was compiled with the `-O1` flag. This cuts the size down significantly, `-O1` reduces the library size by almost 20%. The only potential issue with optimization is less stable code. If your code is not stable when compiling with optimization it can be tricky to track down the source of the error. If the library is not stable when linking against optimized versions, please report the error ([Reporting Errors](https://github.com/sherman5/MeleeModdingLibrary/wiki/FAQ#how-do-i-report-bugs-in-the-library)). Sometimes compiling with optimization will throw compile-time errors. These can be surprisingly tricky to diagnose, but are definitely a smaller problem than runtime errors.
