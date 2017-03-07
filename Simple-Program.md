@@ -8,6 +8,7 @@
 * [Declaring the AI](https://github.com/sherman5/MeleeModdingLibrary/wiki/Simple-Program#declaring-the-ai)  
 * [Adding Logic](https://github.com/sherman5/MeleeModdingLibrary/wiki/Simple-Program#adding-logic)  
 * [AI structure](https://github.com/sherman5/MeleeModdingLibrary/wiki/Simple-Program#ai-structure)  
+* [Configuration File](https://github.com/sherman5/MeleeModdingLibrary/wiki/Simple-Program#configuration-file)
 * [Creating the Program](https://github.com/sherman5/MeleeModdingLibrary/wiki/Simple-Program#creating-the-program)  
 * [Next Section](https://github.com/sherman5/MeleeModdingLibrary/wiki/Simple-Program#next-section)  
 
