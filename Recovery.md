@@ -447,7 +447,7 @@ if (rInfo.coords.y > rInfo.ledge.y - 13.f && illusionLength > rInfo.dist
 First let's look at `illusionProb`. Here's what that formula works out to equal:
 
 | b | FALCO | FOX |
-| -------------- |:-------------:|
+| -------- | -------- | -------- |
 | Jump | 0.6 | 0.5 |
 | No Jump | 0.4 | 0.3 |
 
