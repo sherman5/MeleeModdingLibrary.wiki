@@ -6,7 +6,6 @@
 #include <unit_test.h>
 #include <system.h>
 #include <math.h>
-#include <string.h>
 
 static bool init_run = false;
 static bool tests_run = false;
