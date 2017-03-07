@@ -2,7 +2,7 @@
 
 ## Overview
 
-![Example](https://github.com/sherman5/MeleeModdingLibrary/blob/master/wiki/respawn.gif)
+![Example](https://github.com/sherman5/MeleeModdingLibrary/blob/master/wiki/tech_chase.gif)
 
 Now that we have an AI that drops down from the re-spawn platform, let's add the ability to tech. We will create an AI that chooses randomly between no tech/tech in place/tech roll. In the event a tech is missed the AI will also randomly roll/get up/get up attack. After getting up or teching the AI will then randomly choose between spot-dodging and counter-attacking (jab).
 
