@@ -8,6 +8,8 @@
 * [Falcon Recovery](https://github.com/sherman5/MeleeModdingLibrary/wiki/Recovery#falcon-recovery)  
 * [Marth Recovery](https://github.com/sherman5/MeleeModdingLibrary/wiki/Recovery#marth-recovery)  
 * [Spacie Recovery](https://github.com/sherman5/MeleeModdingLibrary/wiki/Recovery#spacie-recovery)  
+* [Ledge Option](https://github.com/sherman5/MeleeModdingLibrary/wiki/Recovery#ledge-option)  
+* [Possible Expansions](https://github.com/sherman5/MeleeModdingLibrary/wiki/Recovery#possible-expansions)  
 * [Creating the Program](https://github.com/sherman5/MeleeModdingLibrary/wiki/Recovery#creating-the-program)  
 * [Next Section](https://github.com/sherman5/MeleeModdingLibrary/wiki/Recovery#next-section)  
 
@@ -18,6 +20,8 @@ This is by far the most complicated portion of the AI. Here we will create recov
 ## Background Knowledge
 
 [switch statement](https://www.tutorialspoint.com/cprogramming/switch_statement_in_c.htm)
+
+[custom inputs](https://github.com/sherman5/MeleeModdingLibrary/wiki/Custom%20Inputs)
 
 ## General Recovery
 
@@ -103,14 +107,232 @@ void setGlobalVariables(AI* ai)
 }
 ```
 
+Next we define some helper functions:
 
+```
+void addCleanUpLogic(AI* ai)
+{
+    addLogic(ai, &onLedgeLogic);    
+    addLogic(ai, &resetOnHitLogic);
+    addLogic(ai, &resetOnWaitLogic);
+    addLogic(ai, &resetOnDeathLogic);
+    addLogic(ai, &resetOnStageLogic);
+}
 
+void doubleJump(AI* ai, float target)
+{
+    setGlobalVariables(ai);
+    float dist = fmax(rInfo.dist, target - 30.f);
+    dist = fmin(dist, target + 30.f);
+
+    float dir = (dist - (target - 30.f)) * 180.f / 60.f;
+    dir = rInfo.leftSide ? 180.f - dir : dir;
+
+    SET_DJ_DIR(dir);
+    addMove(ai, &_mv_doubleJump);
+}
+```
+
+`addCleanUpLogic` contains most of the logic we need to call after adding a move to the AI when its recovering. There are basically 5 different ways that the final recovery move could end. The AI grabs ledge, lands on stage, is in the wait action state (randall), gets hit again, or dies.
+
+`doubleJump` is an extremely useful function. It calculates the angle of the control stick needed to get close to the `target` x-coordinate. This prevents the AI from jumping forward underneath the stage, and allows for more precise positioning with the double jump.
+
+The logic we will use for this kind of recovery looks like:
+
+```
+Logic doubleJumpRecoveryLogic = 
+{
+    {&belowHeight, .arg1.u = 2},
+    {&doubleJumpRecovery, .arg1.p = &cpuPlayer}
+};
+
+void doubleJumpRecovery(AI* ai)
+{
+    doubleJump(ai, 0.f);
+    
+    resetAfterFrameLogic.condition.arg1.u = CURRENT_FRAME + 40;
+    addLogic(ai, &resetAfterFrameLogic);
+    addCleanUpLogic(ai);
+}
+```
+
+Once player 2 drops below the height (not set yet) in `doubleJumpRecoveryLogic`, `doubleJumpRecovery` will be called and the AI will jump towards the stage. We need additional logic besides `addCleanUpLogic` because there is a possiblility this attempt is not successful (e.g. human player takes the ledge) and in that case we need to react and try recovering again. So if 40 frames go by the AI resets and will call the original `recover` function again.
+
+All we need to do now is figure the height the AI should jump at.
+
+```
+#define CANT_CLOSE_RECOVER  \
+    rInfo.jumps < 1 || \
+    rInfo.dist > rInfo.horizJump || \
+    rInfo.coords.y < -(rInfo.vertJump + rInfo.charHeight - rInfo.ledge.y)
+
+#define JUMP_TO_PLATFORM \
+    chance(0.5f) && \
+    rInfo.jumps > 0 && \
+    rInfo.abs_x < _gameState.stage.side.right + rInfo.horizJump && \
+    rInfo.coords.y > _gameState.stage.side.height - rInfo.vertJump
+
+static bool closeRecovery(AI* ai)
+{
+    if (CANT_CLOSE_RECOVER)
+    {
+        return false;
+    }
+    else if (JUMP_TO_PLATFORM)
+    {
+        doubleJumpRecoveryLogic.condition.arg2.f = 
+            _gameState.stage.side.height - rInfo.vertJump;
+
+    }
+    else //jump to ledge
+    {
+        doubleJumpRecoveryLogic.condition.arg2.f = 
+            -(rInfo.vertJump + rInfo.charHeight - rInfo.ledge.y);
+    }
+
+    ...
+}
+```
+The macro definitions are simply to help with readability. First we check if the AI has a jump and is close enough to the ledge, otherwise we have to call a character specific recovery. Next we see if the AI is close enought to a platform, and in that case there's a 50% chance the AI will jump for it. In this case we set the second argument of the condition function in `doubleJumpRecoveryLogic`. This is the height at which `doubleJumpRecovery` is called. Finally, if the previous two if statements are false we simply jump to the ledge.
+
+The next part of this function looks like:
+
+```
+if (JUMP_TO_PLATFORM || rInfo.dist > 20.f)
+{
+    SET_HOLD_DIR(rInfo.stageDir);
+    addMove(ai, &_mv_holdDirection);
+}
+```
+
+This simply tells the AI to hold in while it falls. Except we dont want to hold in if we are close to the stage and trying to go for the ledge. If the AI does hold in it might go underneath battlefield or make itself especially vulnerable.
+
+See the full recovery [here](https://github.com/sherman5/MeleeModdingLibrary/blob/master/tutorials/Recovery/recovery.c)
 
 ## Falcon Recovery
 
+This is the simplest of all three recovery flowcharts. Basically there are 3 options falcon needs to decide between: double jump, falcon kick, up-b. Obviously it can be more complicated than this, but for now this is a good starting point. His recovery structure looks like:
+
+```
+#define KICK_HEIGHT 50.f
+#define KICK_DIST   50.f
+
+void falconRecovery(AI* ai)
+{
+    if (rInfo.jumps > 0) //double jump
+    {
+        ...
+    }
+    else if (rInfo.coords.y > KICK_HEIGHT && rInfo.dist > KICK_DIST) //falcon kick
+    {
+        ...
+    }
+    else //up b
+    {
+        ...
+    }
+    ...
+}
+```
+Falcon will always double jump if he can, then if he is high and far away from the stage he will falcon kick, and finally he will up-b towards the stage. Here is what each part looks like:
+
+```
+if (rInfo.jumps > 0)
+{
+    doubleJump(ai, 40.f);
+    resetAfterFrameLogic.condition.arg1.u = CURRENT_FRAME + 20;
+    addLogic(ai, &resetAfterFrameLogic);
+}
+```
+
+Falcon always aims to be roughly 40 away from the stage, since his up-b can cover this distance easily and it prevents him from being too vulnerable after the double jump. 20 frames after inputting this jump, the AI will reset and start the recovery tree from the top level `recover` function.
+
+The falcon kick is essentially the same as the double jump except we wait longer before resetting.
+
+```
+else if (rInfo.coords.y > KICK_HEIGHT && rInfo.dist > KICK_DIST)
+{
+    addMove(ai, &_mv_downB);
+    resetAfterFrameLogic.condition.arg1.u = CURRENT_FRAME + 60;
+    addLogic(ai, &resetAfterFrameLogic);
+}
+```
+
+Finally we have the up-b
+
+```
+else 
+{
+    float dir = rInfo.dist > 30.f ? rInfo.stageDir : 90.f;
+    if (rInfo.dist < 0.f) {dir = rInfo.stageDir + 180.f;}
+
+    SET_UP_B_DIR(dir);
+    addMove(ai, &_mv_upB);
+}
+```
+
+The only trick here is figuring out what direction to hold after the up-b. If falcon is under the stage the AI will hold back to do a reverse up-b. If falcon is far enough from the stage it will hold in, otherwise the AI will hold straight up.
+
+See the full recovery [here](https://github.com/sherman5/MeleeModdingLibrary/blob/master/tutorials/Recovery/falconRecovery.c)
+
 ## Marth Recovery
 
+Marth's recovery is slightly more complex than Falcon's. Falcon could decide between his 3 options independently, but Marth needs to decide on a multiple move strategy ahead of time (e.g. double jump and up-b are not independent of each other). Here is the basic structure:
+
+```
+#define SIDE_B_HEIGHT      0.f
+#define SIDE_B_DIST       70.f
+#define SWEET_SPOT_PROB  0.55f
+
+void marthRecovery(AI* ai)
+{
+    if (rInfo.coords.y > SIDE_B_HEIGHT && rInfo.dist > SIDE_B_DIST) //side-b
+    {
+        ...
+    }
+    else if (chance(SWEET_SPOT_PROB) || rInfo.dist > 50.f) // up-b to ledge
+    {
+        ...
+    }
+    else // up-b to the stage
+    {
+        ...
+    }
+}
+```
+
+His side-b is a little tricky - if Marth just inputs side-b he doesn't gain much distance. Marth needs to hold a direction first and then side-b helps him float along with the momentum. For this reason, we need to define a custom move for his side-b.
+
+```
+static RawInput raw_marthSideB[2] = 
+{
+    {OVERWRITE, 0, NO_FLAGS},
+    {OVERWRITE, 15, NO_FLAGS}
+};
+static Move mv_marthSideB = {.inputs = raw_marthSideB, .size = 2};
+
+static void marthSideB(AI* ai)
+{
+    raw_marthSideB[0].controller =
+        FULL_STICK | STICK_ANGLE(rInfo.stageDir);
+    raw_marthSideB[1].controller = 
+        B_BUTTON | FULL_STICK | STICK_ANGLE(rInfo.stageDir);
+                
+    addMove(ai, &mv_marthSideB);
+
+    resetAfterFrameLogic.condition.arg1.u = CURRENT_FRAME + 40;
+    addLogic(ai, &resetAfterFrameLogic);
+    addCleanUpLogic(ai);
+}
+```
+
+This way Marth will hold a direction before hitting side-b. Since we need to call `addCleanUpLogic` (marth could be hit out of side-b, grab ledge, etc...) it is also neccesary to put a hard reset in place. Otherwise, Marth will wait until one of the cleanup logic rules is true. Thus, 40 frames after the side-b the AI will reset and call the top-level `recover`.
+
 ## Spacie Recovery
+
+## Ledge Option
+
+## Possible Expansions
 
 ## Creating the Program
 
