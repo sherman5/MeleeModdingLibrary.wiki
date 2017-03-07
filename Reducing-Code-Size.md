@@ -78,7 +78,7 @@ On one hand, unnecessary functions add code since its takes a few lines of assem
 
 ## Data is Smaller than Code
 
-This is a general principle that applies is most cases. Let's start with an example from [SimpleProgram]() in the tutorial.
+This is a general principle that applies is most cases. Let's start with an example from [SimpleProgram](https://github.com/sherman5/MeleeModdingLibrary/blob/master/tutorials/SimpleProgram/SimpleProgram.c) in the tutorial.
 
 ```
 static Logic respawnLogic = 
