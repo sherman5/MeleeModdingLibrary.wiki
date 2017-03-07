@@ -51,7 +51,7 @@ Move mv_shLaser = {.inputs = raw_shNeutralB, .size = 4};
 
 ## Run-Time Modification of Moves
 
-Some moves require an input to be decided at run-time. An example in the library is `_mv_upB`. The user must set the direction of the up-b with `SET_UP_B_DIR(x)`. This macro just overwrites the controller state for one of the inputs used in up-b. There is a macro called `OVERWRITE` in `moves.h` that evaluates to 0, but it useful for showing that a certain input is designed to be overwritten.
+Some moves require an input to be decided at run-time. An example in the library is `_mv_upB`. The user must set the direction of the up-b with `SET_UP_B_DIR(x)`. This macro just overwrites the controller state for one of the inputs used in up-b. There is a macro called `OVERWRITE` in `moves.h` that evaluates to 0, but it useful for showing that a certain input is designed to be overwritten. Since the AI makes a full copy of the move, there is no problem overwriting a move many different times - as long as the overwrite happens just before calling `addMove`.
 
 Let's say we want to make a move for wavedashing. We will use `OVERWRITE` instead of making a direction for the wavedash.
 
