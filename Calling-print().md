@@ -18,3 +18,5 @@ FIXED_SYMBOLS =
 
     display 801a633c 7c7f1b78
 ```
+
+[display](https://sherman5.github.io/MeleeModdingLibrary/print_8h.html#a1e5b20fed15743656bb6d2e6a6ea6269) should never be called directly.
