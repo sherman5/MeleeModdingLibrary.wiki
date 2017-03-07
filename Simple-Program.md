@@ -2,7 +2,7 @@
 
 ## Overview
 
-![Example](https://gfycat.com/MaleRawGlowworm)
+![Example](https://camo.githubusercontent.com/5b064f535fdcb2d0ecb63681319dae07db4d2016/687474703a2f2f692e696d6775722e636f6d2f4f556b4c692e676966)
 
 In this tutorial we will create a simple AI for SSBM. This provides a good example that incorporates most elements of the library and produces something semi-useful in the end.
 
