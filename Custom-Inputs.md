@@ -63,7 +63,7 @@ RawInput raw_wavedash[3] =
     {RELEASE, 1, JUMPSQUAT}
 };
 Move mv_wavedash = {.inputs = raw_wavedash, .size = 3};
-#define SET_WAVEDASH_DIR(x) raw_wavedash[2].controller = FULL_STICK | STICK_ANGLE(x)
+#define SET_WVDASH_DIR(x) raw_wavedash[2].controller = FULL_STICK | STICK_ANGLE(x)
 ```
 
 
