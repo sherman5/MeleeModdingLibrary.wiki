@@ -120,7 +120,8 @@ The full code is [here](https://github.com/sherman5/MeleeModdingLibrary/tree/mas
 
 ## Possible Expansions
 
-This current method of DI is very simple, but the structure allows for something much more complex. Try incorporating stage positioning into the combo/survival DI decision. Also try using the knockback angle to calculate a more optimal angle of DI. 
+* Try incorporating stage positioning into the combo/survival DI decision.
+* Try using the knockback angle to calculate a more optimal angle of DI. 
 
 ## Next Section
 
