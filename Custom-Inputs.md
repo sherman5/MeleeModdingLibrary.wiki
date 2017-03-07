@@ -1,3 +1,5 @@
+## Basics
+
 If you want to be able to use moves that are not included in [moves.h](https://sherman5.github.io/MeleeModdingLibrary/moves_8h.html), you need to understand the input system that `moves.h` uses. It was designed to be the most efficient way to represent a series of input. There are two structs that are at the core of the input system:
 
 ```
@@ -34,6 +36,16 @@ Note that two different buttons cannot be pushed simultaneously.
 
 The other two components of a `RawInput` are related to which frame this controller state should be inputted. `frameOffset` tells the AI how many frames to wait until inputting. `flags` is used for character specific modifications to the `frameOffset`. For instance, `flags = JUMPSQUAT` will result in `frameOffset += character jumpsquat` when this moves gets processed by the AI. These flags are defined in `moves.h` and cannot be user defined.
 
+Let's use an example to put this all together. Here is what a short hop laser would look like:
 
+```
+RawInput raw_shNeutralB[4] = 
+{
+    {X_BUTTON, 0, NO_FLAGS},
+    {RELEASE, -1, JUMPSQUAT},
+    {B_BUTTON, 11, JUMPSQUAT},
+    {RELEASE, 0, JUMPSQUAT | SH_LENGTH}
+};
+Move mv_shLaser = {.inputs = raw_shNeutralB, .size = 4};
+```
 
-## Controller State
