@@ -48,6 +48,12 @@ The delay ranges anywhere from 23 frames to 2 frames. While the AI is waiting th
     addLogic(&cpuPlayer, &recoveryLogic);
 ```
 
+## Creating the Program
+
+[hitstun.c](https://github.com/sherman5/MeleeModdingLibrary/blob/master/tutorials/DefensiveAI/hitstun.c) contains most of the new code in this program.
+
+The full code is [here](https://github.com/sherman5/MeleeModdingLibrary/tree/master/tutorials/DefensiveAI). Run the standard `wiimake` command to build the iso.
+
 ## Possible Expansions
 
 * add more options
