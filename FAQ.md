@@ -1,5 +1,7 @@
 ## Why use `_main` instead of `main`?
 
+`main` is a special function name to the compiler and we want our `_main` to be treated like any other function. If you try to use `main` you will end up with a linker error. The only reason `_main` is even used in the tutorials is for readability - you can choose any name for this function.
+
 ## Is the PAL version of the game supported?
 
 Not yet, but this is a high priority.
