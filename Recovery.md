@@ -2,7 +2,7 @@
 
 ## Contents
 
-[Overview](#Overview)
+[Overview](https://github.com/sherman5/MeleeModdingLibrary/wiki/Recovery#overview)
 
 ## Overview
 
