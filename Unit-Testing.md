@@ -31,7 +31,7 @@ void _main(void)
 }
 ```
 
-Since [REQUIRE]() calls print under the hood, it is necessary to set up the heap. There are 3 main macros used for testing:
+Since [REQUIRE]() calls print under the hood, it is necessary to set up the heap. There are 4 macros used for testing:
 
 `REQUIRE(condition)` - This checks whether `condition` is true or not. If it's false then a print message is outputted like the ones in the above image.
 
