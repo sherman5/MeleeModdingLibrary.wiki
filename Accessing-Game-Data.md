@@ -11,6 +11,6 @@ This [file](https://sherman5.github.io/MeleeModdingLibrary/game__state_8h.html) 
 `_gameState.top...` = same thing but for top platform  
 `_gameState.stage.ledge` = x-coordinate of right ledge
 
-`_gameState.playerData` is an array of pointer to [PlayerData]() structs. The first element is blank so that way access lines up with player number, i.e. `_gameState.playerData[1]` is player one's data.
+`_gameState.playerData` is an array of pointers to [PlayerData](https://sherman5.github.io/MeleeModdingLibrary/game__state_8h.html#struct_player_data) structs. The first element is blank so that way access lines up with player number, i.e. `_gameState.playerData[1]` is player one's data. Remember this is a pointer, e.g. `_gameState.playerData[1]->percent` is the percent of player 1.
 
 ## state_check.h
