@@ -1,5 +1,7 @@
 # Debugging Strategies
 
+Besides throwing errors, using print statements, and unit testing your code, there are a few other methods of debugging. If you run `wiimake` with the option `--save-temps`, then all temporary files used to generate the code will be kept. The most important one is `injected_code.txt`. This contains all of the assembly code that was injected into the game. Now you can step through your code in Dolphin debug mode.
+
 # Common Errors
 
 ## Initialize Non-Static Global Variables
@@ -20,7 +22,12 @@ Whenever a `Logic` struct that has been passed to the AI with `addLogic` is trig
 
 ## Add INDEFINITE Move Directly from Logic
 
-Related to the previous 
+Related to the previous error, be careful when calling `addMove` directly from a `Logic` struct. This can create huge problems if the move that is called is [Indefinite](https://sherman5.github.io/MeleeModdingLibrary/group___indefinite_move.html). An indefinite move called directly from logic will result in the top level `loadDefaultLogic` function being called while the controller is not in a neutral position. You could find a way to get around this problem, but it would not be good code design.
 
 ## Functions in Logic with `float` Parameters
 
+Functions called as [FunctionCall](https://sherman5.github.io/MeleeModdingLibrary/logic_8h.html#struct_function_call) should parameters of type `FunctionArg`. Due to the way parameters are passed they could also be 32-bit integers or pointers, but they cannot be floats. If your function has a signature like:
+
+`void foo(float x)` 
+
+You will not be able to call it in a `Logic` struct.
