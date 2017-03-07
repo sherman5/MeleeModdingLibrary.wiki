@@ -7,3 +7,4 @@
 
 ## Setting values in Move
 
+This is explained in more detail [here](), but just be aware that some moves require you to set the direction before calling `addMove`. This is accomplished with macros provided in `moves.h` (e.g. `SET_UP_B_DIR(45.f)`).
