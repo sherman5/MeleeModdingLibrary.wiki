@@ -407,6 +407,50 @@ See the full recovery [here](https://github.com/sherman5/MeleeModdingLibrary/blo
 
 ## Spacie Recovery
 
+The basic structure of `spacieRecovery` looks like:
+
+```
+if (...) // able to do illusion
+{
+    illusionRecovery(ai, illusionLength);
+}
+else if (rInfo.jumps > 0)
+{
+    doubleJump(ai, 40.f);
+
+    resetAfterFrameLogic.condition.arg1.u = CURRENT_FRAME + 20;
+    addLogic(ai, &resetAfterFrameLogic);
+    addCleanUpLogic(ai);
+}
+else
+{
+    fireRecovery(ai);
+}
+```
+
+Thus the recovery flowchart is roughly - do immediate side-b if possible (with some random chance), otherwise use the double jump. Without the double jump available randomly choose between side-b and up-b.
+
+Here are the details for deciding on the side-b recovery.
+
+```
+float illusionLength = rInfo.character == FALCO_ID ? 85.f : 95.f;
+float illusionProb = 0.3f + (rInfo.jumps > 0 ? 0.2f : 0.f)
+    + (rInfo.character == FALCO_ID ? 0.1f : 0.f);
+
+if (rInfo.coords.y > rInfo.ledge.y - 13.f && illusionLength > rInfo.dist
+    && chance(illusionProb))
+{
+    illusionRecovery(ai, illusionLength);
+}
+```
+
+First let's look at `illusionProb`. Here's what that formula works out to equal:
+
+|  | FALCO | FOX |
+| -------------- |:-------------:|
+| Jump | 0.6 | 0.5 |
+| No Jump | 0.4 | 0.3 |
+
 ## Ledge Option
 
 ## Possible Expansions
