@@ -6,7 +6,8 @@ This [file](https://sherman5.github.io/MeleeModdingLibrary/game__state_8h.html) 
 
 `_gameState.stage.name` = [StageName](https://sherman5.github.io/MeleeModdingLibrary/game__state_8h.html#a3bef058dfaa1001fd949575a5c096f7b)  
 `_gameState.stage.side.height` = height of side platform  
-`_gameState.stage.side.left` and `_gameState.stage.side.right` = left/right limits of *right* side platform  
+`_gameState.stage.side.left` = left limit of *right* side platform   
+`_gameState.stage.side.right` = right limit of *right* side platform  
 `_gameState.top` = same thing but for top platform  
 `_gameState.stage.ledge` = x-coordinate of right ledge
 
