@@ -52,7 +52,7 @@ void boot(void)
 }
 ```
 
-[limitGameMemory](https://sherman5.github.io/MeleeModdingLibrary/system_8h.html#a3602498b5d35b0248468801ffb7b3c92) will set the top address of melee's heap to `0x81780000` instead of `0x817f8ab0`. This gives us 494256 bytes of free memory we can use for the heap. It is not recommended to use any more than this. In fact, use the smallest possible size of your heap when using this method. 
+[limitGameMemory](https://sherman5.github.io/MeleeModdingLibrary/system_8h.html#a3602498b5d35b0248468801ffb7b3c92) will set the top address of melee's heap to `0x81780000` instead of `0x817f8ab0`. This gives us 494,256 bytes of free memory we can use for the heap. It is not recommended to use any more than this. In fact, use the smallest possible size of your heap when using this method. 
 
 `boot` must be run at the startup of the game, so use this as the `FIXED_SYMBOL` value in your config file:
 
