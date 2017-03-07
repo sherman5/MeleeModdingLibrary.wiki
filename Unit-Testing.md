@@ -30,3 +30,13 @@ void _main(void)
     if (!tests_run) { test(); tests_run = true;}
 }
 ```
+
+Since [REQUIRE]() calls print under the hood, it is necessary to set up the heap. There are 3 main macros used for testing:
+
+`REQUIRE(condition)` - This checks whether `condition` is true or not. If it's false then a print message is outputted like the ones in the above image.
+
+`REQUIRE_FLT_EQ(L, R, tol)` - This is for checking equality of floating-point numbers. If `|L - R| > tol` then this acts just like `REUQUIRE` when the condition is false.
+
+`UNIT_TEST` - This is placed in the global scope before any `REQUIRE` statements are used. IT CAN ONLY BE USED ONCE.
+
+`END_TEST` - This is placed in a local scope after all tests using `REQUIRE` have been run.
