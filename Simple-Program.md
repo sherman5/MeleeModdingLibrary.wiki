@@ -283,7 +283,7 @@ LINKER_FLAGS =
 
 This says that are only source file is `SimpleProgram.c`. It also gives `wiimake` the path to the library for linking, and the path to the `include` folder of the library for compiling. Finally, we can pass flags to the compiler and linker. `-fno-builtin` is essential since the library overwrites many built-in functions. `-fmerge-constants` helps with large constants in the `.data` section of the executable (especially useful with strings). `-Werror` is important since warnings are more serious when programming in this kind of environment.
 
-The last piece of the config file is for the fixed symbols. This tells `wiimake` which functions in our code we want set up branches too from the original melee source code.
+The last piece of the config file is for the fixed symbols. This tells `wiimake` which functions in our code we want set up branches to from the original melee source code.
 
 ```
 FIXED_SYMBOLS =
