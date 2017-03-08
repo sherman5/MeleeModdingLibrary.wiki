@@ -2,7 +2,7 @@ There are a couple steps that need to be done before we can start writing code.
 
 ## Dependencies
 
-In order to run code from this tutorial it is necessary to have [WiiMake](https://github.com/sherman5/wiimake) installed. This program compiles, allocates, links, and injects C source code into an .iso file. The README on the front page on the repository (previous link) explains how to install `wiimake` on your computer. How to set up a config file for `wiimake` is covered this tutorial.
+In order to run code from this tutorial it is necessary to have [WiiMake](https://github.com/sherman5/wiimake) installed. This program compiles, allocates, links, and injects C source code into an .iso file. The README on the front page on the repository (previous link) explains how to install `wiimake` on your computer. How to set up a config file for `wiimake` is covered in this tutorial.
 
 ## Creating a backup ISO
 
