@@ -26,7 +26,7 @@ Related to the previous error, be careful when calling `addMove` directly from a
 
 ### Functions in Logic with `float` Parameters
 
-Functions called as [FunctionCall](https://sherman5.github.io/MeleeModdingLibrary/logic_8h.html#struct_function_call) should parameters of type `FunctionArg`. Due to the way parameters are passed they could also be 32-bit integers or pointers, but they cannot be floats. If your function has a signature like:
+Functions called as [FunctionCall](https://sherman5.github.io/MeleeModdingLibrary/logic_8h.html#struct_function_call) should have parameters of type `FunctionArg`. However, due to the way parameters are passed they could also be 32-bit integers or pointers, but they cannot be floats. If your function has a signature like:
 
 `void foo(float x)` 
 
