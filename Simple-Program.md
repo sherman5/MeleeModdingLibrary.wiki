@@ -274,7 +274,7 @@ SOURCES = SimpleProgram.c
 
 LIBRARIES = ../../libmml.a
 
-INCLUDE_PATHS = ../../include/
+INCLUDE_PATHS = ../mml-1.0.0/include/
 
 COMPILER_FLAGS = -std=c99 -fno-builtin -fmerge-constants -Werror
 
