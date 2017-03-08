@@ -206,7 +206,7 @@ static void loadDefaultLogic()
 }
 ```
 
-It is important to declare `Logic` in the global scope, for more info see [Data in Smaller than Code](https://github.com/sherman5/MeleeModdingLibrary/wiki/Reducing%20Code%20Size#data-is-smaller-than-code).
+It is important to declare `Logic` in the global scope, for more info see [Data is Smaller than Code](https://github.com/sherman5/MeleeModdingLibrary/wiki/Reducing%20Code%20Size#data-is-smaller-than-code).
 
 ## Configuration File
 
