@@ -265,7 +265,7 @@ Next we want to tell `wiimake` about any addresses we want to overwrite (equival
 801bfa20 = 38600002
 ```
 
-Note that the debug menu replaces the tournament mode option, so now it is safe to overwrite tournament mode as it is no longer accessible to the user. It is also neccesary to have a "spoofed" controller plugged in to port 2 or else the AI has not way of sending input. Any other DOL mods are just for convenience.
+Note that the debug menu replaces the tournament mode option, so now it is safe to overwrite tournament mode as it is no longer accessible to the user. It is also neccesary to have a "spoofed" controller plugged in to port 2 or else the AI has no way of sending input. Any other DOL mods are just for convenience.
 
 Next we need to tell `wiimake` how to compile and link our code:
 
