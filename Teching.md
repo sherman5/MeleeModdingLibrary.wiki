@@ -1,4 +1,4 @@
-[Previous Section: Simple Program](https://github.com/sherman5/MeleeModdingLibrary/wiki/Simple Program)
+[Previous Section: Simple Program](https://github.com/sherman5/MeleeModdingLibrary/wiki/Simple-Program)
 
 ## Overview
 
