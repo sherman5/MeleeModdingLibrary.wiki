@@ -612,4 +612,4 @@ The full code is [here](https://github.com/sherman5/MeleeModdingLibrary/tree/mas
 
 Now that we have all the major pieces, we can put the finishing touches on the AI.
 
-[Next Section: Defensive AI](https://github.com/sherman5/MeleeModdingLibrary/wiki/Defensive AI)
+[Next Section: Defensive AI](https://github.com/sherman5/MeleeModdingLibrary/wiki/Defensive-AI)
