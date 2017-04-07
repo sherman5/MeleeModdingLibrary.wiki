@@ -2,9 +2,9 @@ This tutorial highlights many of the useful features in the MeleeModdingLibrary.
 
 ## Contents
 
-* [Getting Started](https://github.com/sherman5/MeleeModdingLibrary/wiki/Getting_Started)
-* [Simple Program](https://github.com/sherman5/MeleeModdingLibrary/wiki/Simple_Program)
+* [Getting Started](https://github.com/sherman5/MeleeModdingLibrary/wiki/Getting-Started)
+* [Simple Program](https://github.com/sherman5/MeleeModdingLibrary/wiki/Simple-Program)
 * [Teching](https://github.com/sherman5/MeleeModdingLibrary/wiki/Teching)
 * [DI](https://github.com/sherman5/MeleeModdingLibrary/wiki/DI)
 * [Recovery](https://github.com/sherman5/MeleeModdingLibrary/wiki/Recovery)
-* [Defensive AI](https://github.com/sherman5/MeleeModdingLibrary/wiki/Defensive_AI)
+* [Defensive AI](https://github.com/sherman5/MeleeModdingLibrary/wiki/Defensive-AI)
